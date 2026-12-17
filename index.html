@@ -64,6 +64,8 @@
   .stage::before{content:"";position:absolute;inset:0;opacity:.5;
     background-image:radial-gradient(var(--line) 1.6px,transparent 1.7px);background-size:22px 22px}
   .faces{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .faces.single{grid-template-columns:1fr;max-width:380px;margin:0 auto}
+  .faces.single .face-back{display:none}
   .face{margin:0;text-align:center}
   .face svg.tag{display:block;width:100%;height:auto}
   .face figcaption{margin-top:2px;font-family:"Archivo Narrow",Archivo,sans-serif;font-weight:700;
@@ -182,15 +184,15 @@
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="12" cy="15.5" rx="5.2" ry="4.2"/><ellipse cx="4.6" cy="10.5" rx="2.1" ry="2.8" transform="rotate(-18 4.6 10.5)"/><ellipse cx="8.6" cy="6.4" rx="2.2" ry="3" transform="rotate(-6 8.6 6.4)"/><ellipse cx="15.4" cy="6.4" rx="2.2" ry="3" transform="rotate(6 15.4 6.4)"/><ellipse cx="19.4" cy="10.5" rx="2.1" ry="2.8" transform="rotate(18 19.4 10.5)"/></svg>
       IMPRIMINT3D
     </div>
-    <h1>La placa de tu mascota, con su nombre delante y tu teléfono detrás. <span class="hl">5&nbsp;€.</span></h1>
-    <p class="lede" style="margin-top:10px">Para perro, dos formas a elegir: hueso o huella. Para gato, el pescadito. Delante, su nombre en grande; detrás, tu teléfono por si se pierde. Elige forma y colores, déjame tu contacto y te escribo para concretar el pago y la entrega.</p>
+    <h1>La placa de tu mascota, con su nombre y tu teléfono. <span class="hl">5&nbsp;€.</span></h1>
+    <p class="lede" style="margin-top:10px">Para perro, dos formas a elegir: hueso o huella, con su nombre delante y tu teléfono detrás. Para gato, el pescadito se imprime solo por delante, con el nombre y el teléfono en el frente. Elige forma y colores, déjame tu contacto y te escribo para concretar el pago y la entrega.</p>
   </header>
 
   <div class="layout">
       <section class="card">
         <div class="step"><span class="num">1</span><div>
           <h2>Diseña tu placa</h2>
-          <p>Dos modelos para perro y el pescadito para gato. Nombre delante, tu teléfono en el reverso:</p>
+          <p>Dos modelos para perro, con tu teléfono en el reverso, y el pescadito para gato, impreso solo por delante:</p>
         </div></div>
 
         <div class="products" role="group" aria-label="Forma de la placa">
@@ -218,13 +220,13 @@
           <!-- Diseño inicial ya dibujado en la página, por las dos caras: se
                ve desde el primer momento, sin esperar al JavaScript (que
                luego lo actualiza al cambiar forma, colores o texto). -->
-          <div class="faces">
-            <figure class="face">
+          <div class="faces" id="faces">
+            <figure class="face face-front">
               <svg class="tag" id="previewFront" viewBox="-92 -56 184 112" role="img" aria-label="Vista previa del frente de la placa"><circle cx="0" cy="-33" r="13" fill="none" stroke="#9aa0a8" stroke-width="5"/><g transform="translate(0,3) scale(2.2)"><defs><clipPath id="tagClipFront"><path d="M-16.36-9.62 H16.36 A11.1 11.1 0 1 1 33.36 0 A11.1 11.1 0 1 1 16.36 9.62 H-16.36 A11.1 11.1 0 1 1-33.36 0 A11.1 11.1 0 1 1-16.36-9.62 Z"/></clipPath></defs><circle cx="0" cy="-10" r="5.5" fill="#f2762e" stroke="rgba(0,0,0,.35)" stroke-width="0.4"/><path d="M-16.36-9.62 H16.36 A11.1 11.1 0 1 1 33.36 0 A11.1 11.1 0 1 1 16.36 9.62 H-16.36 A11.1 11.1 0 1 1-33.36 0 A11.1 11.1 0 1 1-16.36-9.62 Z" fill="#f2762e" stroke="rgba(0,0,0,.35)" stroke-width="0.4"/><path d="M-16.36-9.62 H16.36 A11.1 11.1 0 1 1 33.36 0 A11.1 11.1 0 1 1 16.36 9.62 H-16.36 A11.1 11.1 0 1 1-33.36 0 A11.1 11.1 0 1 1-16.36-9.62 Z" fill="none" stroke="#2b2b2b" stroke-width="4.4" stroke-linejoin="round" clip-path="url(#tagClipFront)"/><circle cx="0" cy="-10" r="2.6" style="fill:var(--stage)"/><g transform="translate(-23.5,0) scale(1.15)" fill="#2b2b2b"><ellipse cx="0" cy="1.7" rx="3.2" ry="2.5"/><ellipse cx="-3.7" cy="-0.9" rx="1.15" ry="1.55" transform="rotate(-18 -3.7 -0.9)"/><ellipse cx="-1.3" cy="-2.3" rx="1.2" ry="1.65" transform="rotate(-6 -1.3 -2.3)"/><ellipse cx="1.3" cy="-2.3" rx="1.2" ry="1.65" transform="rotate(6 1.3 -2.3)"/><ellipse cx="3.7" cy="-0.9" rx="1.15" ry="1.55" transform="rotate(18 3.7 -0.9)"/><path d="M0 3.4 C-2.9 1.1 -1.5-1.2 0 0.1 C1.5-1.2 2.9 1.1 0 3.4 Z" fill="#f2762e"/></g><text x="5" y="4.2" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="900" font-size="11.5" letter-spacing="0.2" fill="#2b2b2b">ROCKY</text></g></svg>
               <figcaption>Delante</figcaption>
             </figure>
-            <figure class="face">
-              <svg class="tag" id="previewBack" viewBox="-92 -56 184 112" role="img" aria-label="Vista previa del reverso de la placa"><circle cx="0" cy="-33" r="13" fill="none" stroke="#9aa0a8" stroke-width="5"/><g transform="translate(0,3) scale(2.2)"><defs><clipPath id="tagClipBack"><path d="M-16.36-9.62 H16.36 A11.1 11.1 0 1 1 33.36 0 A11.1 11.1 0 1 1 16.36 9.62 H-16.36 A11.1 11.1 0 1 1-33.36 0 A11.1 11.1 0 1 1-16.36-9.62 Z"/></clipPath></defs><circle cx="0" cy="-10" r="5.5" fill="#f2762e" stroke="rgba(0,0,0,.35)" stroke-width="0.4"/><path d="M-16.36-9.62 H16.36 A11.1 11.1 0 1 1 33.36 0 A11.1 11.1 0 1 1 16.36 9.62 H-16.36 A11.1 11.1 0 1 1-33.36 0 A11.1 11.1 0 1 1-16.36-9.62 Z" fill="#f2762e" stroke="rgba(0,0,0,.35)" stroke-width="0.4"/><path d="M-16.36-9.62 H16.36 A11.1 11.1 0 1 1 33.36 0 A11.1 11.1 0 1 1 16.36 9.62 H-16.36 A11.1 11.1 0 1 1-33.36 0 A11.1 11.1 0 1 1-16.36-9.62 Z" fill="none" stroke="#2b2b2b" stroke-width="4.4" stroke-linejoin="round" clip-path="url(#tagClipBack)"/><circle cx="0" cy="-10" r="2.6" style="fill:var(--stage)"/><text x="0" y="3.4" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="6.4" letter-spacing="0.6" fill="#2b2b2b">TU TELÉFONO</text></g></svg>
+            <figure class="face face-back">
+              <svg class="tag" id="previewBack" viewBox="-92 -56 184 112" role="img" aria-label="Vista previa del reverso de la placa"><circle cx="0" cy="-33" r="13" fill="none" stroke="#9aa0a8" stroke-width="5"/><g transform="translate(0,3) scale(2.2)"><defs><clipPath id="tagClipBack"><path d="M-16.36-9.62 H16.36 A11.1 11.1 0 1 1 33.36 0 A11.1 11.1 0 1 1 16.36 9.62 H-16.36 A11.1 11.1 0 1 1-33.36 0 A11.1 11.1 0 1 1-16.36-9.62 Z"/></clipPath></defs><circle cx="0" cy="-10" r="5.5" fill="#f2762e" stroke="rgba(0,0,0,.35)" stroke-width="0.4"/><path d="M-16.36-9.62 H16.36 A11.1 11.1 0 1 1 33.36 0 A11.1 11.1 0 1 1 16.36 9.62 H-16.36 A11.1 11.1 0 1 1-33.36 0 A11.1 11.1 0 1 1-16.36-9.62 Z" fill="#f2762e" stroke="rgba(0,0,0,.35)" stroke-width="0.4"/><path d="M-16.36-9.62 H16.36 A11.1 11.1 0 1 1 33.36 0 A11.1 11.1 0 1 1 16.36 9.62 H-16.36 A11.1 11.1 0 1 1-33.36 0 A11.1 11.1 0 1 1-16.36-9.62 Z" fill="none" stroke="#2b2b2b" stroke-width="4.4" stroke-linejoin="round" clip-path="url(#tagClipBack)"/><circle cx="0" cy="-10" r="2.6" style="fill:var(--stage)"/><text x="0" y="3.6" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="8.1" letter-spacing="0.2" fill="#2b2b2b">600 123 456</text></g></svg>
               <figcaption>Detrás</figcaption>
             </figure>
           </div>
@@ -238,9 +240,9 @@
             <p class="error">Escribe el nombre que quieres grabado.</p>
           </div>
           <div class="field" id="fieldPetPhone">
-            <label for="petPhone">Teléfono en el reverso <span class="opt">(recomendado)</span></label>
+            <label for="petPhone"><span id="petPhoneLabel">Teléfono en el reverso</span> <span class="opt">(recomendado)</span></label>
             <input type="tel" id="petPhone" maxlength="17" placeholder="600 123 456" autocomplete="off">
-            <p class="hint">Va detrás, para que el frente quede limpio con su nombre. Si se pierde, quien lo encuentre te llama al momento.</p>
+            <p class="hint" id="petPhoneHint">Va detrás, para que el frente quede limpio con su nombre. Si se pierde, quien lo encuentre te llama al momento.</p>
             <p class="error">Ese teléfono parece incompleto.</p>
           </div>
         </div>
@@ -461,9 +463,33 @@
       + '<ellipse cx="3.7" cy="-0.9" rx="1.15" ry="1.55" transform="rotate(18 3.7 -0.9)"/>'
       + '<path d="M0 3.4 C-2.9 1.1 -1.5-1.2 0 0.1 C1.5-1.2 2.9 1.1 0 3.4 Z" fill="'+base+'"/></g>';
   }
+  /* El teléfono de ejemplo que se ve mientras no escriben el suyo: un
+     número de verdad, no "TU TELÉFONO", que en la huella se salía de la
+     almohadilla. */
+  var EXAMPLE_PHONE = "600 123 456";
+  /* Parte el teléfono en dos líneas lo más equilibradas posible, para que
+     en la almohadilla de la huella quepa grande sin sobresalir. */
+  function phoneLines(phone){
+    var words = phone.split(" ");
+    if(words.length === 1 && phone.replace(/\D/g,"").length === 9){
+      var d = phone.replace(/\D/g,"");
+      words = [d.slice(0,3), d.slice(3,6), d.slice(6)];
+    } else if(words.length === 1 && phone.length > 6){
+      var half = Math.ceil(phone.length / 2);
+      words = [phone.slice(0,half), phone.slice(half)];
+    }
+    if(words.length < 2) return [phone];
+    var best = null;
+    for(var i=1;i<words.length;i++){
+      var a = words.slice(0,i).join(" "), b = words.slice(i).join(" ");
+      var w = Math.max(a.length, b.length);
+      if(!best || w < best.w) best = {w:w, lines:[a,b]};
+    }
+    return best.lines;
+  }
   function renderPreview(){
     var name = clean(petName.value).toUpperCase() || PRODUCTS[state.product].example;
-    var phone = clean(petPhone.value);
+    var phone = clean(petPhone.value) || EXAMPLE_PHONE;
     var base = state.base.hex, ink = state.text.hex;
     var outline = ' stroke="rgba(0,0,0,.35)" stroke-width="0.4"';
     var front = "", back = "";
@@ -488,11 +514,9 @@
         paw(-23.5, 0, 1.15, ink, base)
         + '<text x="5" y="4.2" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="900" '
         + 'font-size="'+fitSize(name,45,11.5)+'" letter-spacing="0.2" fill="'+ink+'">'+esc(name)+'</text>');
-      back = boneFace("tagClipBack", phone
-        ? '<text x="0" y="3.6" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" '
-          + 'font-size="'+fitSize(phone,52,9)+'" letter-spacing="0.2" fill="'+ink+'">'+esc(phone)+'</text>'
-        : '<text x="0" y="3.4" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" '
-          + 'font-size="6.4" letter-spacing="0.6" fill="'+ink+'">TU TELÉFONO</text>');
+      back = boneFace("tagClipBack",
+        '<text x="0" y="3.6" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" '
+        + 'font-size="'+fitSize(phone,52,9)+'" letter-spacing="0.2" fill="'+ink+'">'+esc(phone)+'</text>');
     } else if(state.product === "huella"){
       /* Huella para perro: almohadilla grande con los cuatro dedos encima,
          borde en relieve siguiendo la silueta (la misma huella un poco más
@@ -518,15 +542,20 @@
       front = pawFace(heart
         + '<text x="0" y="18" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="900" '
         + 'font-size="'+fitSize(name,30,9)+'" letter-spacing="0.2" fill="'+ink+'">'+esc(name)+'</text>');
-      back = pawFace(heart + (phone
-        ? '<text x="0" y="17.5" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" '
-          + 'font-size="'+fitSize(phone,30,7)+'" letter-spacing="0.1" fill="'+ink+'">'+esc(phone)+'</text>'
-        : '<text x="0" y="17" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" '
-          + 'font-size="5" letter-spacing="0.4" fill="'+ink+'">TU TELÉFONO</text>'));
+      /* El teléfono va en dos líneas dentro de la almohadilla: en una sola
+         se salía por los lados. */
+      var lines = phoneLines(phone);
+      var lineSize = Math.min.apply(null, lines.map(function(l){ return fitSize(l,27,8); }));
+      var lineYs = lines.length > 1 ? [13.5, 21.5] : [18];
+      back = pawFace(heart + lines.map(function(l,i){
+        return '<text x="0" y="'+lineYs[i]+'" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" '
+          + 'font-size="'+lineSize+'" letter-spacing="0.1" fill="'+ink+'">'+esc(l)+'</text>';
+      }).join(""));
     } else {
       /* Pescadito para gato: el de siempre, 63 × 33 mm, con ojito, borde
          en relieve de 1,8 mm (trazo de 3,6 recortado por la silueta) y
-         anilla arriba. Delante el nombre; detrás, el teléfono. */
+         anilla arriba. Se imprime solo por delante, así que nombre y
+         teléfono van los dos en el frente y no hay reverso que enseñar. */
       var FISH = "M-31 0 Q-20-14 2-14 Q16-14 20-6 L31-15 L28 0 L31 15 L20 6 Q16 14 2 14 Q-20 14-31 0 Z";
       function fishFace(clip, inner){
         return '<circle cx="-29" cy="-45" r="11" fill="none" stroke="#9aa0a8" stroke-width="5"/>'
@@ -539,22 +568,29 @@
           + inner + "</g>";
       }
       front = fishFace("tagClipFront",
-        '<circle cx="-21" cy="-4" r="2.2" fill="'+ink+'"/>'
-        + '<text x="3" y="4.4" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="900" '
-        + 'font-size="'+fitSize(name,34,10.5)+'" letter-spacing="0.2" fill="'+ink+'">'+esc(name)+'</text>');
-      back = fishFace("tagClipBack", phone
-        ? '<text x="0" y="3.8" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" '
-          + 'font-size="'+fitSize(phone,42,8.5)+'" letter-spacing="0.2" fill="'+ink+'">'+esc(phone)+'</text>'
-        : '<text x="0" y="3.4" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" '
-          + 'font-size="6" letter-spacing="0.6" fill="'+ink+'">TU TELÉFONO</text>');
+        '<circle cx="-21" cy="-5" r="2.2" fill="'+ink+'"/>'
+        + '<text x="3" y="1.6" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="900" '
+        + 'font-size="'+fitSize(name,34,9.5)+'" letter-spacing="0.2" fill="'+ink+'">'+esc(name)+'</text>'
+        + '<text x="1" y="9.6" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" '
+        + 'font-size="'+fitSize(phone,34,6)+'" letter-spacing="0.2" fill="'+ink+'">'+esc(phone)+'</text>');
+      back = "";
     }
     var vb = state.product === "huella" ? "-64 -66 128 132" : "-92 -56 184 112";
     $("previewFront").setAttribute("viewBox", vb);
     $("previewBack").setAttribute("viewBox", vb);
     $("previewFront").innerHTML = front;
     $("previewBack").innerHTML = back;
+    /* El pescadito solo se imprime por delante: se enseña una sola cara. */
+    var singleFace = state.product === "pez";
+    $("faces").classList.toggle("single", singleFace);
+    $("petPhoneLabel").textContent = singleFace ? "Teléfono en el frente" : "Teléfono en el reverso";
+    $("petPhoneHint").textContent = singleFace
+      ? "La placa pez se imprime solo por delante: el teléfono va en el frente, debajo del nombre. Si se pierde, quien lo encuentre te llama al momento."
+      : "Va detrás, para que el frente quede limpio con su nombre. Si se pierde, quien lo encuentre te llama al momento.";
     var p = PRODUCTS[state.product];
-    $("stageCaption").textContent = p.name + " · " + p.dim + " · nombre delante, teléfono detrás";
+    $("stageCaption").textContent = p.name + " · " + p.dim + (singleFace
+      ? " · solo por delante: nombre y teléfono en el frente"
+      : " · nombre delante, teléfono detrás");
   }
 
   /* ---------- Resumen ---------- */
@@ -645,10 +681,17 @@
     lines.push("Pedido: " + state.code);
     lines.push("");
     lines.push(p.name + " (" + p.dim + ") × " + state.qty + " — " + euros(total));
-    lines.push("Delante: nombre \u00ab" + clean(petName.value).toUpperCase() + "\u00bb " + p.detail);
-    lines.push(clean(petPhone.value)
-      ? "Detrás: teléfono " + clean(petPhone.value)
-      : "Detrás: sin teléfono");
+    if(state.product === "pez"){
+      lines.push("Solo por delante: nombre \u00ab" + clean(petName.value).toUpperCase() + "\u00bb " + p.detail);
+      lines.push(clean(petPhone.value)
+        ? "Delante también: teléfono " + clean(petPhone.value)
+        : "Delante: sin teléfono");
+    } else {
+      lines.push("Delante: nombre \u00ab" + clean(petName.value).toUpperCase() + "\u00bb " + p.detail);
+      lines.push(clean(petPhone.value)
+        ? "Detrás: teléfono " + clean(petPhone.value)
+        : "Detrás: sin teléfono");
+    }
     lines.push("Colores: placa " + state.base.name.toLowerCase() + ", borde y letra " + state.text.name.toLowerCase());
     lines.push("");
     lines.push("Soy " + clean(yourName.value) + " (@" + igClean() + ")");
