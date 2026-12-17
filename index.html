@@ -63,7 +63,11 @@
   .stage{background:var(--stage);border-radius:16px;padding:20px 14px 14px;position:relative;overflow:hidden;margin-top:16px}
   .stage::before{content:"";position:absolute;inset:0;opacity:.5;
     background-image:radial-gradient(var(--line) 1.6px,transparent 1.7px);background-size:22px 22px}
-  .stage svg.tag{position:relative;z-index:1;display:block;width:100%;max-width:380px;margin:0 auto;height:auto}
+  .faces{position:relative;z-index:1;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .face{margin:0;text-align:center}
+  .face svg.tag{display:block;width:100%;height:auto}
+  .face figcaption{margin-top:2px;font-family:"Archivo Narrow",Archivo,sans-serif;font-weight:700;
+    letter-spacing:.09em;font-size:13px;text-transform:uppercase;color:var(--purple)}
   .stage-caption{position:relative;text-align:center;margin:14px 0 0;color:var(--muted);
     font-family:"Archivo Narrow",Archivo,sans-serif;font-weight:700;letter-spacing:.06em;font-size:14px;text-transform:uppercase}
   .summary{margin:0 0 4px;border-bottom:1.5px dashed var(--line);padding-bottom:12px}
@@ -177,37 +181,47 @@
       <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="12" cy="15.5" rx="5.2" ry="4.2"/><ellipse cx="4.6" cy="10.5" rx="2.1" ry="2.8" transform="rotate(-18 4.6 10.5)"/><ellipse cx="8.6" cy="6.4" rx="2.2" ry="3" transform="rotate(-6 8.6 6.4)"/><ellipse cx="15.4" cy="6.4" rx="2.2" ry="3" transform="rotate(6 15.4 6.4)"/><ellipse cx="19.4" cy="10.5" rx="2.1" ry="2.8" transform="rotate(18 19.4 10.5)"/></svg>
       IMPRIMINT3D
     </div>
-    <h1>La placa de tu mascota, con su nombre y tu teléfono. <span class="hl">5&nbsp;€.</span></h1>
+    <h1>La placa de tu mascota, con su nombre delante y tu teléfono detrás. <span class="hl">5&nbsp;€.</span></h1>
+    <p class="lede" style="margin-top:10px">Delante, su nombre en grande con una huellita. Detrás, tu teléfono por si se pierde. Elige forma y colores, déjame tu contacto y te escribo para concretar el pago y la entrega.</p>
   </header>
 
   <div class="layout">
       <section class="card">
         <div class="step"><span class="num">1</span><div>
           <h2>Diseña tu placa</h2>
-          <p>Elige forma, colores y lo que quieres grabado.</p>
+          <p>Nombre y huellita delante, tu teléfono en el reverso. Así queda por las dos caras:</p>
         </div></div>
 
         <div class="products" role="group" aria-label="Forma de la placa">
           <button type="button" class="product-btn" id="btnHueso" aria-pressed="true">
-            <svg viewBox="-40 -22 80 44" aria-hidden="true"><defs><clipPath id="boneIconClip"><path d="M-16.36-9.62 H16.36 A11.1 11.1 0 1 1 33.36 0 A11.1 11.1 0 1 1 16.36 9.62 H-16.36 A11.1 11.1 0 1 1-33.36 0 A11.1 11.1 0 1 1-16.36-9.62 Z"/></clipPath></defs><circle cx="0" cy="-10" r="5.5" fill="#f2762e" stroke="rgba(0,0,0,.3)" stroke-width=".7"/><path d="M-16.36-9.62 H16.36 A11.1 11.1 0 1 1 33.36 0 A11.1 11.1 0 1 1 16.36 9.62 H-16.36 A11.1 11.1 0 1 1-33.36 0 A11.1 11.1 0 1 1-16.36-9.62 Z" fill="#f2762e" stroke="rgba(0,0,0,.3)" stroke-width=".7"/><path d="M-16.36-9.62 H16.36 A11.1 11.1 0 1 1 33.36 0 A11.1 11.1 0 1 1 16.36 9.62 H-16.36 A11.1 11.1 0 1 1-33.36 0 A11.1 11.1 0 1 1-16.36-9.62 Z" fill="none" stroke="#2b2b2b" stroke-width="4.4" stroke-linejoin="round" clip-path="url(#boneIconClip)"/><circle cx="0" cy="-10" r="2.6" style="fill:var(--card)"/></svg>
+            <svg viewBox="-40 -22 80 44" aria-hidden="true"><defs><clipPath id="boneIconClip"><path d="M-16.36-9.62 H16.36 A11.1 11.1 0 1 1 33.36 0 A11.1 11.1 0 1 1 16.36 9.62 H-16.36 A11.1 11.1 0 1 1-33.36 0 A11.1 11.1 0 1 1-16.36-9.62 Z"/></clipPath></defs><circle cx="0" cy="-10" r="5.5" fill="#f2762e" stroke="rgba(0,0,0,.3)" stroke-width=".7"/><path d="M-16.36-9.62 H16.36 A11.1 11.1 0 1 1 33.36 0 A11.1 11.1 0 1 1 16.36 9.62 H-16.36 A11.1 11.1 0 1 1-33.36 0 A11.1 11.1 0 1 1-16.36-9.62 Z" fill="#f2762e" stroke="rgba(0,0,0,.3)" stroke-width=".7"/><path d="M-16.36-9.62 H16.36 A11.1 11.1 0 1 1 33.36 0 A11.1 11.1 0 1 1 16.36 9.62 H-16.36 A11.1 11.1 0 1 1-33.36 0 A11.1 11.1 0 1 1-16.36-9.62 Z" fill="none" stroke="#2b2b2b" stroke-width="4.4" stroke-linejoin="round" clip-path="url(#boneIconClip)"/><circle cx="0" cy="-10" r="2.6" style="fill:var(--card)"/><g transform="translate(-23,0) scale(1.05)" fill="#2b2b2b"><ellipse cx="0" cy="1.7" rx="3.2" ry="2.5"/><ellipse cx="-3.7" cy="-0.9" rx="1.15" ry="1.55" transform="rotate(-18 -3.7 -0.9)"/><ellipse cx="-1.3" cy="-2.3" rx="1.2" ry="1.65" transform="rotate(-6 -1.3 -2.3)"/><ellipse cx="1.3" cy="-2.3" rx="1.2" ry="1.65" transform="rotate(6 1.3 -2.3)"/><ellipse cx="3.7" cy="-0.9" rx="1.15" ry="1.55" transform="rotate(18 3.7 -0.9)"/></g></svg>
             <span class="pname">Placa hueso</span>
             <span class="pdim">Para perro · 77 × 41 mm</span>
             <span class="pprice">5 €</span>
           </button>
-          <button type="button" class="product-btn" id="btnPez" aria-pressed="false">
-            <svg viewBox="-29 -21 67 37" aria-hidden="true"><defs><clipPath id="fishIconClip"><path d="M25.54-4.5 L36-13 L36 13 L25.54 4.5 A27 14 0 1 1 25.54-4.5 Z"/></clipPath></defs><circle cx="-6" cy="-14" r="5" fill="#2b50c8" stroke="rgba(0,0,0,.3)" stroke-width=".7"/><path d="M25.54-4.5 L36-13 L36 13 L25.54 4.5 A27 14 0 1 1 25.54-4.5 Z" fill="#2b50c8" stroke="rgba(0,0,0,.3)" stroke-width=".7"/><path d="M25.54-4.5 L36-13 L36 13 L25.54 4.5 A27 14 0 1 1 25.54-4.5 Z" fill="none" stroke="#ffffff" stroke-width="4.4" stroke-linejoin="round" clip-path="url(#fishIconClip)"/><circle cx="-6" cy="-14" r="3.2" fill="#2b50c8"/><circle cx="-19" cy="-4" r="3.1" fill="#2b50c8"/><circle cx="-19" cy="-4" r="2.2" style="fill:var(--card)"/><circle cx="-6" cy="-14" r="2.4" style="fill:var(--card)"/></svg>
-            <span class="pname">Placa pez</span>
-            <span class="pdim">Para gato · 63 × 33 mm</span>
+          <button type="button" class="product-btn" id="btnGato" aria-pressed="false">
+            <svg viewBox="-20 -23 40 42" aria-hidden="true"><defs><clipPath id="catIconClip"><path d="M-12.8-14 L-6.5-9.8 Q0-11.5 6.5-9.8 L12.8-14 L14.2-6 Q16.5 0 15 7 Q12.5 15.5 0 16 Q-12.5 15.5 -15 7 Q-16.5 0 -14.2-6 Z"/></clipPath></defs><circle cx="0" cy="-15" r="4.5" fill="#2b50c8" stroke="rgba(0,0,0,.3)" stroke-width=".7"/><path d="M-12.8-14 L-6.5-9.8 Q0-11.5 6.5-9.8 L12.8-14 L14.2-6 Q16.5 0 15 7 Q12.5 15.5 0 16 Q-12.5 15.5 -15 7 Q-16.5 0 -14.2-6 Z" fill="#2b50c8" stroke="rgba(0,0,0,.3)" stroke-width=".7"/><path d="M-12.8-14 L-6.5-9.8 Q0-11.5 6.5-9.8 L12.8-14 L14.2-6 Q16.5 0 15 7 Q12.5 15.5 0 16 Q-12.5 15.5 -15 7 Q-16.5 0 -14.2-6 Z" fill="none" stroke="#ffffff" stroke-width="3.6" stroke-linejoin="round" clip-path="url(#catIconClip)"/><circle cx="0" cy="-15" r="2.2" style="fill:var(--card)"/><g transform="translate(0,1) scale(1.15)" fill="#ffffff"><ellipse cx="0" cy="1.7" rx="3.2" ry="2.5"/><ellipse cx="-3.7" cy="-0.9" rx="1.15" ry="1.55" transform="rotate(-18 -3.7 -0.9)"/><ellipse cx="-1.3" cy="-2.3" rx="1.2" ry="1.65" transform="rotate(-6 -1.3 -2.3)"/><ellipse cx="1.3" cy="-2.3" rx="1.2" ry="1.65" transform="rotate(6 1.3 -2.3)"/><ellipse cx="3.7" cy="-0.9" rx="1.15" ry="1.55" transform="rotate(18 3.7 -0.9)"/></g></svg>
+            <span class="pname">Placa gatito</span>
+            <span class="pdim">Para gato · 32 × 32 mm</span>
             <span class="pprice">5 €</span>
           </button>
         </div>
 
         <div class="stage">
-          <!-- Diseño inicial ya dibujado en la página: se ve desde el primer
-               momento, sin esperar al JavaScript (que luego lo actualiza
-               al cambiar forma, colores o texto). -->
-          <svg class="tag" id="previewSvg" viewBox="-92 -56 184 112" role="img" aria-label="Vista previa de la placa"><circle cx="0" cy="-33" r="13" fill="none" stroke="#9aa0a8" stroke-width="5"/><g transform="translate(0,3) scale(2.2)"><defs><clipPath id="tagClip"><path d="M-16.36-9.62 H16.36 A11.1 11.1 0 1 1 33.36 0 A11.1 11.1 0 1 1 16.36 9.62 H-16.36 A11.1 11.1 0 1 1-33.36 0 A11.1 11.1 0 1 1-16.36-9.62 Z"/></clipPath></defs><circle cx="0" cy="-10" r="5.5" fill="#f2762e" stroke="rgba(0,0,0,.35)" stroke-width="0.4"/><path d="M-16.36-9.62 H16.36 A11.1 11.1 0 1 1 33.36 0 A11.1 11.1 0 1 1 16.36 9.62 H-16.36 A11.1 11.1 0 1 1-33.36 0 A11.1 11.1 0 1 1-16.36-9.62 Z" fill="#f2762e" stroke="rgba(0,0,0,.35)" stroke-width="0.4"/><path d="M-16.36-9.62 H16.36 A11.1 11.1 0 1 1 33.36 0 A11.1 11.1 0 1 1 16.36 9.62 H-16.36 A11.1 11.1 0 1 1-33.36 0 A11.1 11.1 0 1 1-16.36-9.62 Z" fill="none" stroke="#2b2b2b" stroke-width="4.4" stroke-linejoin="round" clip-path="url(#tagClip)"/><circle cx="0" cy="-10" r="2.6" style="fill:var(--stage)"/><text x="0" y="4.2" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="900" font-size="11.8" letter-spacing="0.2" fill="#2b2b2b">ROCKY</text></g></svg>
-          <p class="stage-caption" id="stageCaption">Placa hueso · 77 × 41 mm</p>
+          <!-- Diseño inicial ya dibujado en la página, por las dos caras: se
+               ve desde el primer momento, sin esperar al JavaScript (que
+               luego lo actualiza al cambiar forma, colores o texto). -->
+          <div class="faces">
+            <figure class="face">
+              <svg class="tag" id="previewFront" viewBox="-92 -56 184 112" role="img" aria-label="Vista previa del frente de la placa"><circle cx="0" cy="-33" r="13" fill="none" stroke="#9aa0a8" stroke-width="5"/><g transform="translate(0,3) scale(2.2)"><defs><clipPath id="tagClipFront"><path d="M-16.36-9.62 H16.36 A11.1 11.1 0 1 1 33.36 0 A11.1 11.1 0 1 1 16.36 9.62 H-16.36 A11.1 11.1 0 1 1-33.36 0 A11.1 11.1 0 1 1-16.36-9.62 Z"/></clipPath></defs><circle cx="0" cy="-10" r="5.5" fill="#f2762e" stroke="rgba(0,0,0,.35)" stroke-width="0.4"/><path d="M-16.36-9.62 H16.36 A11.1 11.1 0 1 1 33.36 0 A11.1 11.1 0 1 1 16.36 9.62 H-16.36 A11.1 11.1 0 1 1-33.36 0 A11.1 11.1 0 1 1-16.36-9.62 Z" fill="#f2762e" stroke="rgba(0,0,0,.35)" stroke-width="0.4"/><path d="M-16.36-9.62 H16.36 A11.1 11.1 0 1 1 33.36 0 A11.1 11.1 0 1 1 16.36 9.62 H-16.36 A11.1 11.1 0 1 1-33.36 0 A11.1 11.1 0 1 1-16.36-9.62 Z" fill="none" stroke="#2b2b2b" stroke-width="4.4" stroke-linejoin="round" clip-path="url(#tagClipFront)"/><circle cx="0" cy="-10" r="2.6" style="fill:var(--stage)"/><g transform="translate(-23.5,0) scale(1.15)" fill="#2b2b2b"><ellipse cx="0" cy="1.7" rx="3.2" ry="2.5"/><ellipse cx="-3.7" cy="-0.9" rx="1.15" ry="1.55" transform="rotate(-18 -3.7 -0.9)"/><ellipse cx="-1.3" cy="-2.3" rx="1.2" ry="1.65" transform="rotate(-6 -1.3 -2.3)"/><ellipse cx="1.3" cy="-2.3" rx="1.2" ry="1.65" transform="rotate(6 1.3 -2.3)"/><ellipse cx="3.7" cy="-0.9" rx="1.15" ry="1.55" transform="rotate(18 3.7 -0.9)"/><path d="M0 3.4 C-2.9 1.1 -1.5-1.2 0 0.1 C1.5-1.2 2.9 1.1 0 3.4 Z" fill="#f2762e"/></g><text x="5" y="4.2" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="900" font-size="11.5" letter-spacing="0.2" fill="#2b2b2b">ROCKY</text></g></svg>
+              <figcaption>Delante</figcaption>
+            </figure>
+            <figure class="face">
+              <svg class="tag" id="previewBack" viewBox="-92 -56 184 112" role="img" aria-label="Vista previa del reverso de la placa"><circle cx="0" cy="-33" r="13" fill="none" stroke="#9aa0a8" stroke-width="5"/><g transform="translate(0,3) scale(2.2)"><defs><clipPath id="tagClipBack"><path d="M-16.36-9.62 H16.36 A11.1 11.1 0 1 1 33.36 0 A11.1 11.1 0 1 1 16.36 9.62 H-16.36 A11.1 11.1 0 1 1-33.36 0 A11.1 11.1 0 1 1-16.36-9.62 Z"/></clipPath></defs><circle cx="0" cy="-10" r="5.5" fill="#f2762e" stroke="rgba(0,0,0,.35)" stroke-width="0.4"/><path d="M-16.36-9.62 H16.36 A11.1 11.1 0 1 1 33.36 0 A11.1 11.1 0 1 1 16.36 9.62 H-16.36 A11.1 11.1 0 1 1-33.36 0 A11.1 11.1 0 1 1-16.36-9.62 Z" fill="#f2762e" stroke="rgba(0,0,0,.35)" stroke-width="0.4"/><path d="M-16.36-9.62 H16.36 A11.1 11.1 0 1 1 33.36 0 A11.1 11.1 0 1 1 16.36 9.62 H-16.36 A11.1 11.1 0 1 1-33.36 0 A11.1 11.1 0 1 1-16.36-9.62 Z" fill="none" stroke="#2b2b2b" stroke-width="4.4" stroke-linejoin="round" clip-path="url(#tagClipBack)"/><circle cx="0" cy="-10" r="2.6" style="fill:var(--stage)"/><text x="0" y="3.4" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" font-size="6.4" letter-spacing="0.6" fill="#2b2b2b">TU TELÉFONO</text></g></svg>
+              <figcaption>Detrás</figcaption>
+            </figure>
+          </div>
+          <p class="stage-caption" id="stageCaption">Placa hueso · 77 × 41 mm · nombre delante, teléfono detrás</p>
         </div>
 
         <div class="grid2">
@@ -217,9 +231,9 @@
             <p class="error">Escribe el nombre que quieres grabado.</p>
           </div>
           <div class="field" id="fieldPetPhone">
-            <label for="petPhone">Teléfono grabado <span class="opt">(recomendado)</span></label>
+            <label for="petPhone">Teléfono en el reverso <span class="opt">(recomendado)</span></label>
             <input type="tel" id="petPhone" maxlength="17" placeholder="600 123 456" autocomplete="off">
-            <p class="hint">Si se pierde, quien lo encuentre te llama al momento.</p>
+            <p class="hint">Va detrás, para que el frente quede limpio con su nombre. Si se pierde, quien lo encuentre te llama al momento.</p>
             <p class="error">Ese teléfono parece incompleto.</p>
           </div>
         </div>
@@ -229,8 +243,8 @@
           <div class="swatches" id="baseSwatches" role="group" aria-label="Color de la placa"><button type="button" class="swatch" style="background:#f2762e" title="Naranja" aria-label="Naranja" aria-pressed="true"></button><button type="button" class="swatch" style="background:#e63946" title="Rojo" aria-label="Rojo" aria-pressed="false"></button><button type="button" class="swatch" style="background:#ef6aa5" title="Rosa" aria-label="Rosa" aria-pressed="false"></button><button type="button" class="swatch" style="background:#2b50c8" title="Azul" aria-label="Azul" aria-pressed="false"></button><button type="button" class="swatch" style="background:#2e9e4f" title="Verde" aria-label="Verde" aria-pressed="false"></button><button type="button" class="swatch" style="background:#f2c230" title="Amarillo" aria-label="Amarillo" aria-pressed="false"></button><button type="button" class="swatch" style="background:#ffffff" title="Blanco" aria-label="Blanco" aria-pressed="false"></button><button type="button" class="swatch" style="background:#b8b8b8" title="Gris" aria-label="Gris" aria-pressed="false"></button><button type="button" class="swatch" style="background:#2b2b2b" title="Negro" aria-label="Negro" aria-pressed="false"></button><button type="button" class="swatch" style="background:#8a5a33" title="Marrón" aria-label="Marrón" aria-pressed="false"></button></div>
         </div>
         <div class="color-row">
-          <div class="color-label"><b id="textColorLabel">Color del borde y la letra</b><span id="textColorName">Negro</span></div>
-          <div class="swatches" id="textSwatches" role="group" aria-label="Color del borde y la letra"><button type="button" class="swatch" style="background:#f2762e" title="Naranja" aria-label="Naranja" aria-pressed="false"></button><button type="button" class="swatch" style="background:#e63946" title="Rojo" aria-label="Rojo" aria-pressed="false"></button><button type="button" class="swatch" style="background:#ef6aa5" title="Rosa" aria-label="Rosa" aria-pressed="false"></button><button type="button" class="swatch" style="background:#2b50c8" title="Azul" aria-label="Azul" aria-pressed="false"></button><button type="button" class="swatch" style="background:#2e9e4f" title="Verde" aria-label="Verde" aria-pressed="false"></button><button type="button" class="swatch" style="background:#f2c230" title="Amarillo" aria-label="Amarillo" aria-pressed="false"></button><button type="button" class="swatch" style="background:#ffffff" title="Blanco" aria-label="Blanco" aria-pressed="false"></button><button type="button" class="swatch" style="background:#b8b8b8" title="Gris" aria-label="Gris" aria-pressed="false"></button><button type="button" class="swatch" style="background:#2b2b2b" title="Negro" aria-label="Negro" aria-pressed="true"></button><button type="button" class="swatch" style="background:#8a5a33" title="Marrón" aria-label="Marrón" aria-pressed="false"></button></div>
+          <div class="color-label"><b id="textColorLabel">Color del borde, la letra y la huellita</b><span id="textColorName">Negro</span></div>
+          <div class="swatches" id="textSwatches" role="group" aria-label="Color del borde, la letra y la huellita"><button type="button" class="swatch" style="background:#f2762e" title="Naranja" aria-label="Naranja" aria-pressed="false"></button><button type="button" class="swatch" style="background:#e63946" title="Rojo" aria-label="Rojo" aria-pressed="false"></button><button type="button" class="swatch" style="background:#ef6aa5" title="Rosa" aria-label="Rosa" aria-pressed="false"></button><button type="button" class="swatch" style="background:#2b50c8" title="Azul" aria-label="Azul" aria-pressed="false"></button><button type="button" class="swatch" style="background:#2e9e4f" title="Verde" aria-label="Verde" aria-pressed="false"></button><button type="button" class="swatch" style="background:#f2c230" title="Amarillo" aria-label="Amarillo" aria-pressed="false"></button><button type="button" class="swatch" style="background:#ffffff" title="Blanco" aria-label="Blanco" aria-pressed="false"></button><button type="button" class="swatch" style="background:#b8b8b8" title="Gris" aria-label="Gris" aria-pressed="false"></button><button type="button" class="swatch" style="background:#2b2b2b" title="Negro" aria-label="Negro" aria-pressed="true"></button><button type="button" class="swatch" style="background:#8a5a33" title="Marrón" aria-label="Marrón" aria-pressed="false"></button></div>
           <p class="hint" style="color:var(--muted);font-size:13px;margin:9px 0 0">Si algún color no estuviera disponible te lo digo al confirmar y elegimos otro.</p>
         </div>
 
@@ -383,8 +397,8 @@
     ["#2b2b2b","Negro"],["#8a5a33","Marrón"]
   ];
   var PRODUCTS = {
-    hueso:{name:"Placa hueso", dim:"77 × 41 mm"},
-    pez:{name:"Placa pez", dim:"63 × 33 mm"}
+    hueso:{name:"Placa hueso", dim:"77 × 41 mm", example:"ROCKY"},
+    gato:{name:"Placa gatito", dim:"32 × 32 mm", example:"GATITO"}
   };
 
   var state = {
@@ -428,71 +442,85 @@
     var size = (maxWidth - 0.2 * text.length) / em;
     return Math.max(3.5, Math.min(base, size));
   }
+  /* Huellita con corazón, el loguito de la placa: va en el color del
+     borde y la letra, con el corazón recortado en el color de la placa. */
+  function paw(x, y, scale, ink, base){
+    return '<g transform="translate('+x+','+y+') scale('+scale+')" fill="'+ink+'">'
+      + '<ellipse cx="0" cy="1.7" rx="3.2" ry="2.5"/>'
+      + '<ellipse cx="-3.7" cy="-0.9" rx="1.15" ry="1.55" transform="rotate(-18 -3.7 -0.9)"/>'
+      + '<ellipse cx="-1.3" cy="-2.3" rx="1.2" ry="1.65" transform="rotate(-6 -1.3 -2.3)"/>'
+      + '<ellipse cx="1.3" cy="-2.3" rx="1.2" ry="1.65" transform="rotate(6 1.3 -2.3)"/>'
+      + '<ellipse cx="3.7" cy="-0.9" rx="1.15" ry="1.55" transform="rotate(18 3.7 -0.9)"/>'
+      + '<path d="M0 3.4 C-2.9 1.1 -1.5-1.2 0 0.1 C1.5-1.2 2.9 1.1 0 3.4 Z" fill="'+base+'"/></g>';
+  }
   function renderPreview(){
-    var name = clean(petName.value).toUpperCase() || "ROCKY";
+    var name = clean(petName.value).toUpperCase() || PRODUCTS[state.product].example;
     var phone = clean(petPhone.value);
     var base = state.base.hex, ink = state.text.hex;
     var outline = ' stroke="rgba(0,0,0,.35)" stroke-width="0.4"';
-    var svg = "";
+    var front = "", back = "";
     if(state.product === "hueso"){
-      /* Hueso del generador: lóbulos r11,1 en (±27,46, ±9,40), barra de 19,24
-         de alto. Borde en relieve de 2,2 mm siguiendo la silueta (trazo de
-         4,4 recortado por la propia forma). El nombre manda: letras grandes
-         llenando el ancho útil (hasta 10,6 mm de cuerpo) y el teléfono
-         debajo, más pequeño y con aire entre las dos líneas. */
+      /* Hueso: lóbulos r11,1 en (±27,46, ±9,40), barra de 19,24 de alto y
+         borde en relieve de 2,2 mm siguiendo la silueta (trazo de 4,4
+         recortado por la propia forma). Delante, huellita a la izquierda y
+         el nombre en grande a su derecha, llenando el ancho útil. Detrás,
+         solo el teléfono, centrado y grande. */
       var BONE = "M-16.36-9.62 H16.36 A11.1 11.1 0 1 1 33.36 0 A11.1 11.1 0 1 1 16.36 9.62 H-16.36 A11.1 11.1 0 1 1-33.36 0 A11.1 11.1 0 1 1-16.36-9.62 Z";
-      svg += '<circle cx="0" cy="-33" r="13" fill="none" stroke="#9aa0a8" stroke-width="5"/>'
-        + '<g transform="translate(0,3) scale(2.2)">'
-        + '<defs><clipPath id="tagClip"><path d="'+BONE+'"/></clipPath></defs>'
-        + '<circle cx="0" cy="-10" r="5.5" fill="'+base+'"'+outline+'/>'
-        + '<path d="'+BONE+'" fill="'+base+'"'+outline+'/>'
-        + '<path d="'+BONE+'" fill="none" stroke="'+ink+'" stroke-width="4.4" stroke-linejoin="round" clip-path="url(#tagClip)"/>'
-        + '<circle cx="0" cy="-10" r="2.6" style="fill:var(--stage)"/>'
-        + '<text x="0" y="'+(phone?0.9:4.2)+'" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="900" '
-        + 'font-size="'+fitSize(name,50,phone?10.6:11.8)+'" letter-spacing="0.2" fill="'+ink+'">'+esc(name)+'</text>';
-      if(phone){
-        svg += '<text x="0" y="6.7" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="700" '
-          + 'font-size="'+fitSize(phone,44,5.0)+'" letter-spacing="0.2" fill="'+ink+'">'+esc(phone)+'</text>';
+      function boneFace(clip, inner){
+        return '<circle cx="0" cy="-33" r="13" fill="none" stroke="#9aa0a8" stroke-width="5"/>'
+          + '<g transform="translate(0,3) scale(2.2)">'
+          + '<defs><clipPath id="'+clip+'"><path d="'+BONE+'"/></clipPath></defs>'
+          + '<circle cx="0" cy="-10" r="5.5" fill="'+base+'"'+outline+'/>'
+          + '<path d="'+BONE+'" fill="'+base+'"'+outline+'/>'
+          + '<path d="'+BONE+'" fill="none" stroke="'+ink+'" stroke-width="4.4" stroke-linejoin="round" clip-path="url(#'+clip+')"/>'
+          + '<circle cx="0" cy="-10" r="2.6" style="fill:var(--stage)"/>'
+          + inner + "</g>";
       }
-      svg += "</g>";
+      front = boneFace("tagClipFront",
+        paw(-23.5, 0, 1.15, ink, base)
+        + '<text x="5" y="4.2" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="900" '
+        + 'font-size="'+fitSize(name,45,11.5)+'" letter-spacing="0.2" fill="'+ink+'">'+esc(name)+'</text>');
+      back = boneFace("tagClipBack", phone
+        ? '<text x="0" y="3.6" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" '
+          + 'font-size="'+fitSize(phone,52,9)+'" letter-spacing="0.2" fill="'+ink+'">'+esc(phone)+'</text>'
+        : '<text x="0" y="3.4" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" '
+          + 'font-size="6.4" letter-spacing="0.6" fill="'+ink+'">TU TELÉFONO</text>');
     } else {
-      /* Pez del generador: elipse 27 × 14, cola hasta x36, ojo perforado y
-         la misma franja de borde de 2,2 mm que el hueso (trazo de 4,4
-         recortado por la silueta), interrumpida alrededor del ojo y de la
-         anilla para no taparlos, como en el STL. El nombre va grande,
-         llenando el ancho útil del cuerpo (centrado en x=3,6, hasta
-         10,5 mm de cuerpo), y el teléfono debajo, más pequeño y con aire
-         entre las dos líneas. Queda aire claro entre el ojo (borde
-         derecho en x=-16,8) y la primera letra, y la última no toca ni
-         el borde ni la cola. La
-         placa entera va desplazada a la izquierda y hacia abajo
-         (translate -11, 15,5): la silueta va de x=-27 (cabeza) a x=36
-         (punta de la cola), su centro está en 4,5 y escalado es 9,9, así
-         que con -11 queda centrada por márgenes y un pelín más a la
-         izquierda, que es donde se ve centrada; la anilla tira hacia
-         arriba y por eso el desplazamiento vertical. */
-      var FISH = "M25.54-4.5 L36-13 L36 13 L25.54 4.5 A27 14 0 1 1 25.54-4.5 Z";
-      svg += '<circle cx="-24.2" cy="-29.3" r="13" fill="none" stroke="#9aa0a8" stroke-width="5"/>'
-        + '<g transform="translate(-11,15.5) scale(2.2)">'
-        + '<defs><clipPath id="tagClip"><path d="'+FISH+'"/></clipPath></defs>'
-        + '<circle cx="-6" cy="-14" r="5" fill="'+base+'"'+outline+'/>'
-        + '<path d="'+FISH+'" fill="'+base+'"'+outline+'/>'
-        + '<path d="'+FISH+'" fill="none" stroke="'+ink+'" stroke-width="4.4" stroke-linejoin="round" clip-path="url(#tagClip)"/>'
-        + '<circle cx="-6" cy="-14" r="3.2" fill="'+base+'"/>'
-        + '<circle cx="-19" cy="-4" r="3.1" fill="'+base+'"/>'
-        + '<circle cx="-19" cy="-4" r="2.2" style="fill:var(--stage)"/>'
-        + '<circle cx="-6" cy="-14" r="2.4" style="fill:var(--stage)"/>'
-        + '<text x="3.6" y="'+(phone?0.8:4.2)+'" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="900" '
-        + 'font-size="'+fitSize(name,phone?35.5:36.5,phone?10.5:12)+'" letter-spacing="0.2" fill="'+ink+'">'+esc(name)+'</text>';
-      if(phone){
-        svg += '<text x="3.6" y="8.4" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="700" '
-          + 'font-size="'+fitSize(phone,30,5.1)+'" letter-spacing="0.2" fill="'+ink+'">'+esc(phone)+'</text>';
+      /* Gatito: cabecita de 32 × 32 mm con orejas, borde en relieve de
+         1,8 mm (trazo de 3,6 recortado por la silueta) y anilla arriba.
+         Delante, huellita sobre el nombre; detrás, el teléfono. */
+      var CAT = "M-12.8-14 L-6.5-9.8 Q0-11.5 6.5-9.8 L12.8-14 L14.2-6 Q16.5 0 15 7 Q12.5 15.5 0 16 Q-12.5 15.5 -15 7 Q-16.5 0 -14.2-6 Z";
+      function catFace(clip, inner){
+        return '<circle cx="0" cy="-45.5" r="11" fill="none" stroke="#9aa0a8" stroke-width="5"/>'
+          + '<g transform="translate(0,8) scale(2.7)">'
+          + '<defs><clipPath id="'+clip+'"><path d="'+CAT+'"/></clipPath></defs>'
+          + '<circle cx="0" cy="-15" r="4.5" fill="'+base+'"'+outline+'/>'
+          + '<path d="'+CAT+'" fill="'+base+'"'+outline+'/>'
+          + '<path d="'+CAT+'" fill="none" stroke="'+ink+'" stroke-width="3.6" stroke-linejoin="round" clip-path="url(#'+clip+')"/>'
+          + '<circle cx="0" cy="-15" r="2.2" style="fill:var(--stage)"/>'
+          + '<path d="M-10.6-10.8 L-8.4-8.2 L-11.4-6.6 Z" fill="'+ink+'"/>'
+          + '<path d="M10.6-10.8 L8.4-8.2 L11.4-6.6 Z" fill="'+ink+'"/>'
+          + inner + "</g>";
       }
-      svg += "</g>";
+      front = catFace("tagClipFront",
+        paw(0, -3.4, 0.95, ink, base)
+        + '<text x="0" y="7.6" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="900" '
+        + 'font-size="'+fitSize(name,23.5,7.6)+'" letter-spacing="0.2" fill="'+ink+'">'+esc(name)+'</text>');
+      back = catFace("tagClipBack", phone
+        ? paw(0, -4.6, 0.8, ink, base)
+          + '<text x="0" y="6.4" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" '
+          + 'font-size="'+fitSize(phone,23.5,5.4)+'" letter-spacing="0.1" fill="'+ink+'">'+esc(phone)+'</text>'
+        : paw(0, -4.6, 0.8, ink, base)
+          + '<text x="0" y="6.2" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" '
+          + 'font-size="3.7" letter-spacing="0.3" fill="'+ink+'">TU TELÉFONO</text>');
     }
-    $("previewSvg").innerHTML = svg;
+    var vb = state.product === "hueso" ? "-92 -56 184 112" : "-50 -62 100 118";
+    $("previewFront").setAttribute("viewBox", vb);
+    $("previewBack").setAttribute("viewBox", vb);
+    $("previewFront").innerHTML = front;
+    $("previewBack").innerHTML = back;
     var p = PRODUCTS[state.product];
-    $("stageCaption").textContent = p.name + " · " + p.dim;
+    $("stageCaption").textContent = p.name + " · " + p.dim + " · nombre delante, teléfono detrás";
   }
 
   /* ---------- Resumen ---------- */
@@ -539,11 +567,11 @@
   function setProduct(id){
     state.product = id;
     $("btnHueso").setAttribute("aria-pressed", id==="hueso" ? "true" : "false");
-    $("btnPez").setAttribute("aria-pressed", id==="pez" ? "true" : "false");
+    $("btnGato").setAttribute("aria-pressed", id==="gato" ? "true" : "false");
     renderPreview(); renderSummary(); refreshMessage();
   }
   $("btnHueso").addEventListener("click", function(){ setProduct("hueso"); });
-  $("btnPez").addEventListener("click", function(){ setProduct("pez"); });
+  $("btnGato").addEventListener("click", function(){ setProduct("gato"); });
 
   function setZone(z){
     state.zone = z;
@@ -581,9 +609,11 @@
     lines.push("Pedido: " + state.code);
     lines.push("");
     lines.push(p.name + " (" + p.dim + ") × " + state.qty + " — " + euros(total));
-    lines.push("Nombre grabado: " + clean(petName.value).toUpperCase());
-    if(clean(petPhone.value)) lines.push("Teléfono grabado: " + clean(petPhone.value));
-    lines.push("Colores: placa " + state.base.name.toLowerCase() + ", borde y letra " + state.text.name.toLowerCase());
+    lines.push("Delante: nombre \u00ab" + clean(petName.value).toUpperCase() + "\u00bb con huellita");
+    lines.push(clean(petPhone.value)
+      ? "Detrás: teléfono " + clean(petPhone.value)
+      : "Detrás: sin teléfono");
+    lines.push("Colores: placa " + state.base.name.toLowerCase() + ", borde, letra y huellita " + state.text.name.toLowerCase());
     lines.push("");
     lines.push("Soy " + clean(yourName.value) + " (@" + igClean() + ")");
     lines.push("Correo electrónico: " + clean(contactEmail.value));
