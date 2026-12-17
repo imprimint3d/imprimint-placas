@@ -91,7 +91,7 @@
   .field{margin-top:18px}
   .field label{display:block;font-weight:700;font-size:15px;margin-bottom:7px}
   .field label .opt{color:var(--muted);font-weight:600;font-size:13px}
-  .field input[type="text"],.field input[type="tel"],.field textarea{
+  .field input[type="text"],.field input[type="tel"],.field input[type="email"],.field textarea{
     width:100%;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);
     padding:12px 14px;font-size:16px;min-height:48px}
   .field textarea{min-height:74px;resize:vertical;line-height:1.45}
@@ -149,7 +149,7 @@
   .howto li::before{content:counter(paso);position:absolute;left:0;top:4px;width:26px;height:26px;border-radius:50%;
     background:var(--accent);color:#fff;font-weight:800;font-size:14px;display:grid;place-items:center}
   .msg{width:100%;border:1.5px solid var(--line);border-radius:14px;background:var(--soft);color:var(--ink);
-    padding:14px;font-size:14.5px;line-height:1.55;min-height:210px;resize:vertical}
+    padding:14px;font-size:14.5px;line-height:1.55;min-height:240px;resize:vertical}
   .actions{display:grid;grid-template-columns:1fr;gap:10px;margin-top:14px}
   @media (min-width:560px){ .actions{grid-template-columns:1fr 1fr} .actions .wide{grid-column:1/-1} }
   .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:14px;cursor:pointer;
@@ -245,7 +245,7 @@
       <section class="card">
         <div class="step"><span class="num">2</span><div>
           <h2>Tus datos</h2>
-          <p>Para saber quién eres y poder responderte.</p>
+          <p>Para saber quién eres y poder contactarte. La dirección de envío te la pido después, hablando.</p>
         </div></div>
 
         <div class="grid2">
@@ -261,6 +261,20 @@
             </div>
             <p class="hint">Así cruzo tu mensaje con tu pedido.</p>
             <p class="error">Escribe tu usuario de Instagram, sin espacios.</p>
+          </div>
+        </div>
+
+        <div class="grid2">
+          <div class="field" id="fieldContactEmail">
+            <label for="contactEmail">Tu correo electrónico</label>
+            <input type="email" id="contactEmail" maxlength="80" placeholder="tu@correo.com" autocomplete="email" autocapitalize="none" spellcheck="false" inputmode="email">
+            <p class="error">Escribe un correo válido, porfa.</p>
+          </div>
+          <div class="field" id="fieldContactPhone">
+            <label for="contactPhone">Tu teléfono de contacto</label>
+            <input type="tel" id="contactPhone" maxlength="20" placeholder="600 123 456" autocomplete="tel" inputmode="tel">
+            <p class="hint">Para contactarte y concretar el pago, la entrega y tu dirección de envío.</p>
+            <p class="error">Escribe un teléfono válido, porfa.</p>
           </div>
         </div>
 
@@ -382,7 +396,8 @@
 
   function $(id){ return document.getElementById(id); }
   var petName=$("petName"), petPhone=$("petPhone"), yourName=$("yourName"),
-      igUser=$("igUser"), town=$("town"), notes=$("notes");
+      igUser=$("igUser"), contactEmail=$("contactEmail"), contactPhone=$("contactPhone"),
+      town=$("town"), notes=$("notes");
 
   function esc(s){
     return s.replace(/[&<>"']/g,function(c){
@@ -566,6 +581,8 @@
     lines.push("Colores: placa " + state.base.name.toLowerCase() + ", borde y letra " + state.text.name.toLowerCase());
     lines.push("");
     lines.push("Soy " + clean(yourName.value) + " (@" + igClean() + ")");
+    lines.push("Correo electrónico: " + clean(contactEmail.value));
+    lines.push("Teléfono de contacto: " + clean(contactPhone.value));
     if(state.zone === "mallorca"){
       lines.push("Zona: Mallorca (" + clean(town.value) + ") — total " + euros(total));
     } else {
@@ -605,6 +622,8 @@
       ["fieldPetPhone", clean(petPhone.value).length > 0 && petPhone.value.replace(/\D/g,"").length < 6, petPhone],
       ["fieldYourName", clean(yourName.value).length === 0, yourName],
       ["fieldIg", !/^[A-Za-z0-9._]{2,30}$/.test(igClean()), igUser],
+      ["fieldContactEmail", !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(clean(contactEmail.value)), contactEmail],
+      ["fieldContactPhone", contactPhone.value.replace(/\D/g,"").length < 9 || contactPhone.value.replace(/\D/g,"").length > 15, contactPhone],
       ["fieldTown", clean(town.value).length === 0, town]
     ];
     checks.forEach(function(c){
@@ -613,7 +632,7 @@
     if(firstBad){ firstBad.focus(); firstBad.scrollIntoView({block:"center", behavior:"smooth"}); }
     return ok;
   }
-  [petName,petPhone,yourName,igUser,town].forEach(function(input){
+  [petName,petPhone,yourName,igUser,contactEmail,contactPhone,town].forEach(function(input){
     input.addEventListener("input", function(){
       var f = input.closest(".field");
       if(f) f.classList.remove("invalid");
