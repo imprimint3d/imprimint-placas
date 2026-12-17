@@ -196,7 +196,7 @@
             <span class="pprice">5 €</span>
           </button>
           <button type="button" class="product-btn" id="btnPez" aria-pressed="false">
-            <svg viewBox="-29 -21 67 37" aria-hidden="true"><defs><clipPath id="fishIconClip"><path d="M25.54-4.5 L36-13 L36 13 L25.54 4.5 A27 14 0 1 1 25.54-4.5 Z"/></clipPath></defs><circle cx="-6" cy="-14" r="5" fill="#1f9e97" stroke="rgba(0,0,0,.3)" stroke-width=".7"/><path d="M25.54-4.5 L36-13 L36 13 L25.54 4.5 A27 14 0 1 1 25.54-4.5 Z" fill="#1f9e97" stroke="rgba(0,0,0,.3)" stroke-width=".7"/><path d="M25.54-4.5 L36-13 L36 13 L25.54 4.5 A27 14 0 1 1 25.54-4.5 Z" fill="none" stroke="#ffffff" stroke-width="4.4" stroke-linejoin="round" clip-path="url(#fishIconClip)"/><circle cx="-6" cy="-14" r="3.2" fill="#1f9e97"/><circle cx="-19" cy="-4" r="3.1" fill="#1f9e97"/><circle cx="-19" cy="-4" r="2.2" style="fill:var(--card)"/><circle cx="-6" cy="-14" r="2.4" style="fill:var(--card)"/></svg>
+            <svg viewBox="-29 -21 67 37" aria-hidden="true"><defs><clipPath id="fishIconClip"><path d="M25.54-4.5 L36-13 L36 13 L25.54 4.5 A27 14 0 1 1 25.54-4.5 Z"/></clipPath></defs><circle cx="-6" cy="-14" r="5" fill="#2b50c8" stroke="rgba(0,0,0,.3)" stroke-width=".7"/><path d="M25.54-4.5 L36-13 L36 13 L25.54 4.5 A27 14 0 1 1 25.54-4.5 Z" fill="#2b50c8" stroke="rgba(0,0,0,.3)" stroke-width=".7"/><path d="M25.54-4.5 L36-13 L36 13 L25.54 4.5 A27 14 0 1 1 25.54-4.5 Z" fill="none" stroke="#ffffff" stroke-width="4.4" stroke-linejoin="round" clip-path="url(#fishIconClip)"/><circle cx="-6" cy="-14" r="3.2" fill="#2b50c8"/><circle cx="-19" cy="-4" r="3.1" fill="#2b50c8"/><circle cx="-19" cy="-4" r="2.2" style="fill:var(--card)"/><circle cx="-6" cy="-14" r="2.4" style="fill:var(--card)"/></svg>
             <span class="pname">Placa pez</span>
             <span class="pdim">Para gato · 63 × 33 mm</span>
             <span class="pprice">5 €</span>
@@ -359,10 +359,12 @@
   var IG_HANDLE = "imprimint_3d";
   var PRICE = 5;
 
+  /* Solo los colores de filamento que John tiene: sin lila (morado) ni
+     azul flojito (turquesa), que no tiene disponibles. */
   var PALETTE = [
-    ["#f2762e","Naranja"],["#e63946","Rojo"],["#ef6aa5","Rosa"],["#7b4bb7","Morado"],
-    ["#2b50c8","Azul"],["#1f9e97","Turquesa"],["#2e9e4f","Verde"],["#f2c230","Amarillo"],
-    ["#ffffff","Blanco"],["#b8b8b8","Gris"],["#2b2b2b","Negro"],["#8a5a33","Marrón"]
+    ["#f2762e","Naranja"],["#e63946","Rojo"],["#ef6aa5","Rosa"],["#2b50c8","Azul"],
+    ["#2e9e4f","Verde"],["#f2c230","Amarillo"],["#ffffff","Blanco"],["#b8b8b8","Gris"],
+    ["#2b2b2b","Negro"],["#8a5a33","Marrón"]
   ];
   var PRODUCTS = {
     hueso:{name:"Placa hueso", dim:"77 × 41 mm"},
