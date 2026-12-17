@@ -80,7 +80,8 @@
   .pay-note b{color:var(--purple)}
 
   /* ---------- Formulario ---------- */
-  .products{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .products{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  @media (max-width:480px){ .product-btn{padding:12px 4px 10px} .product-btn .pname{font-size:14px} .product-btn .pdim{font-size:11.5px} }
   .product-btn{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;
     padding:14px 10px 12px;cursor:pointer;text-align:center;transition:border-color .15s,background .15s}
   .product-btn svg{width:100%;max-width:130px;height:52px;display:block;margin:0 auto 8px}
@@ -182,14 +183,14 @@
       IMPRIMINT3D
     </div>
     <h1>La placa de tu mascota, con su nombre delante y tu teléfono detrás. <span class="hl">5&nbsp;€.</span></h1>
-    <p class="lede" style="margin-top:10px">Delante, su nombre en grande con una huellita. Detrás, tu teléfono por si se pierde. Elige forma y colores, déjame tu contacto y te escribo para concretar el pago y la entrega.</p>
+    <p class="lede" style="margin-top:10px">Para perro, dos formas a elegir: hueso o huella. Para gato, el pescadito. Delante, su nombre en grande; detrás, tu teléfono por si se pierde. Elige forma y colores, déjame tu contacto y te escribo para concretar el pago y la entrega.</p>
   </header>
 
   <div class="layout">
       <section class="card">
         <div class="step"><span class="num">1</span><div>
           <h2>Diseña tu placa</h2>
-          <p>Nombre y huellita delante, tu teléfono en el reverso. Así queda por las dos caras:</p>
+          <p>Dos modelos para perro y el pescadito para gato. Nombre delante, tu teléfono en el reverso:</p>
         </div></div>
 
         <div class="products" role="group" aria-label="Forma de la placa">
@@ -199,10 +200,16 @@
             <span class="pdim">Para perro · 77 × 41 mm</span>
             <span class="pprice">5 €</span>
           </button>
-          <button type="button" class="product-btn" id="btnGato" aria-pressed="false">
-            <svg viewBox="-20 -23 40 42" aria-hidden="true"><defs><clipPath id="catIconClip"><path d="M-12.8-14 L-6.5-9.8 Q0-11.5 6.5-9.8 L12.8-14 L14.2-6 Q16.5 0 15 7 Q12.5 15.5 0 16 Q-12.5 15.5 -15 7 Q-16.5 0 -14.2-6 Z"/></clipPath></defs><circle cx="0" cy="-15" r="4.5" fill="#2b50c8" stroke="rgba(0,0,0,.3)" stroke-width=".7"/><path d="M-12.8-14 L-6.5-9.8 Q0-11.5 6.5-9.8 L12.8-14 L14.2-6 Q16.5 0 15 7 Q12.5 15.5 0 16 Q-12.5 15.5 -15 7 Q-16.5 0 -14.2-6 Z" fill="#2b50c8" stroke="rgba(0,0,0,.3)" stroke-width=".7"/><path d="M-12.8-14 L-6.5-9.8 Q0-11.5 6.5-9.8 L12.8-14 L14.2-6 Q16.5 0 15 7 Q12.5 15.5 0 16 Q-12.5 15.5 -15 7 Q-16.5 0 -14.2-6 Z" fill="none" stroke="#ffffff" stroke-width="3.6" stroke-linejoin="round" clip-path="url(#catIconClip)"/><circle cx="0" cy="-15" r="2.2" style="fill:var(--card)"/><g transform="translate(0,1) scale(1.15)" fill="#ffffff"><ellipse cx="0" cy="1.7" rx="3.2" ry="2.5"/><ellipse cx="-3.7" cy="-0.9" rx="1.15" ry="1.55" transform="rotate(-18 -3.7 -0.9)"/><ellipse cx="-1.3" cy="-2.3" rx="1.2" ry="1.65" transform="rotate(-6 -1.3 -2.3)"/><ellipse cx="1.3" cy="-2.3" rx="1.2" ry="1.65" transform="rotate(6 1.3 -2.3)"/><ellipse cx="3.7" cy="-0.9" rx="1.15" ry="1.55" transform="rotate(18 3.7 -0.9)"/></g></svg>
-            <span class="pname">Placa gatito</span>
-            <span class="pdim">Para gato · 32 × 32 mm</span>
+          <button type="button" class="product-btn" id="btnHuella" aria-pressed="false">
+            <svg viewBox="-30 -28 60 58" aria-hidden="true"><g fill="#2b2b2b"><ellipse cx="0" cy="11" rx="19.8" ry="16.8"/><ellipse cx="-20" cy="-6" rx="7.8" ry="9.8" transform="rotate(-20 -20 -6)"/><ellipse cx="-7.5" cy="-14" rx="8.3" ry="10.3" transform="rotate(-6 -7.5 -14)"/><ellipse cx="7.5" cy="-14" rx="8.3" ry="10.3" transform="rotate(6 7.5 -14)"/><ellipse cx="20" cy="-6" rx="7.8" ry="9.8" transform="rotate(20 20 -6)"/><circle cx="0" cy="-20" r="6.0"/></g><g fill="#f2762e"><ellipse cx="0" cy="11" rx="18" ry="15"/><ellipse cx="-20" cy="-6" rx="6" ry="8" transform="rotate(-20 -20 -6)"/><ellipse cx="-7.5" cy="-14" rx="6.5" ry="8.5" transform="rotate(-6 -7.5 -14)"/><ellipse cx="7.5" cy="-14" rx="6.5" ry="8.5" transform="rotate(6 7.5 -14)"/><ellipse cx="20" cy="-6" rx="6" ry="8" transform="rotate(20 20 -6)"/><circle cx="0" cy="-20" r="4.2"/></g><circle cx="0" cy="-20" r="2.1" style="fill:var(--card)"/></svg>
+            <span class="pname">Placa huella</span>
+            <span class="pdim">Para perro · 50 × 50 mm</span>
+            <span class="pprice">5 €</span>
+          </button>
+          <button type="button" class="product-btn" id="btnPez" aria-pressed="false">
+            <svg viewBox="-36 -22 72 44" aria-hidden="true"><defs><clipPath id="fishIconClip"><path d="M-31 0 Q-20-14 2-14 Q16-14 20-6 L31-15 L28 0 L31 15 L20 6 Q16 14 2 14 Q-20 14-31 0 Z"/></clipPath></defs><circle cx="-12" cy="-14" r="4.5" fill="#2b50c8" stroke="rgba(0,0,0,.3)" stroke-width=".7"/><path d="M-31 0 Q-20-14 2-14 Q16-14 20-6 L31-15 L28 0 L31 15 L20 6 Q16 14 2 14 Q-20 14-31 0 Z" fill="#2b50c8" stroke="rgba(0,0,0,.3)" stroke-width=".7"/><path d="M-31 0 Q-20-14 2-14 Q16-14 20-6 L31-15 L28 0 L31 15 L20 6 Q16 14 2 14 Q-20 14-31 0 Z" fill="none" stroke="#ffffff" stroke-width="3.6" stroke-linejoin="round" clip-path="url(#fishIconClip)"/><circle cx="-12" cy="-14" r="2.1" style="fill:var(--card)"/><circle cx="-21" cy="-4" r="2.2" fill="#ffffff"/></svg>
+            <span class="pname">Placa pez</span>
+            <span class="pdim">Para gato · 63 × 33 mm</span>
             <span class="pprice">5 €</span>
           </button>
         </div>
@@ -243,8 +250,8 @@
           <div class="swatches" id="baseSwatches" role="group" aria-label="Color de la placa"><button type="button" class="swatch" style="background:#f2762e" title="Naranja" aria-label="Naranja" aria-pressed="true"></button><button type="button" class="swatch" style="background:#e63946" title="Rojo" aria-label="Rojo" aria-pressed="false"></button><button type="button" class="swatch" style="background:#ef6aa5" title="Rosa" aria-label="Rosa" aria-pressed="false"></button><button type="button" class="swatch" style="background:#2b50c8" title="Azul" aria-label="Azul" aria-pressed="false"></button><button type="button" class="swatch" style="background:#2e9e4f" title="Verde" aria-label="Verde" aria-pressed="false"></button><button type="button" class="swatch" style="background:#f2c230" title="Amarillo" aria-label="Amarillo" aria-pressed="false"></button><button type="button" class="swatch" style="background:#ffffff" title="Blanco" aria-label="Blanco" aria-pressed="false"></button><button type="button" class="swatch" style="background:#b8b8b8" title="Gris" aria-label="Gris" aria-pressed="false"></button><button type="button" class="swatch" style="background:#2b2b2b" title="Negro" aria-label="Negro" aria-pressed="false"></button><button type="button" class="swatch" style="background:#8a5a33" title="Marrón" aria-label="Marrón" aria-pressed="false"></button></div>
         </div>
         <div class="color-row">
-          <div class="color-label"><b id="textColorLabel">Color del borde, la letra y la huellita</b><span id="textColorName">Negro</span></div>
-          <div class="swatches" id="textSwatches" role="group" aria-label="Color del borde, la letra y la huellita"><button type="button" class="swatch" style="background:#f2762e" title="Naranja" aria-label="Naranja" aria-pressed="false"></button><button type="button" class="swatch" style="background:#e63946" title="Rojo" aria-label="Rojo" aria-pressed="false"></button><button type="button" class="swatch" style="background:#ef6aa5" title="Rosa" aria-label="Rosa" aria-pressed="false"></button><button type="button" class="swatch" style="background:#2b50c8" title="Azul" aria-label="Azul" aria-pressed="false"></button><button type="button" class="swatch" style="background:#2e9e4f" title="Verde" aria-label="Verde" aria-pressed="false"></button><button type="button" class="swatch" style="background:#f2c230" title="Amarillo" aria-label="Amarillo" aria-pressed="false"></button><button type="button" class="swatch" style="background:#ffffff" title="Blanco" aria-label="Blanco" aria-pressed="false"></button><button type="button" class="swatch" style="background:#b8b8b8" title="Gris" aria-label="Gris" aria-pressed="false"></button><button type="button" class="swatch" style="background:#2b2b2b" title="Negro" aria-label="Negro" aria-pressed="true"></button><button type="button" class="swatch" style="background:#8a5a33" title="Marrón" aria-label="Marrón" aria-pressed="false"></button></div>
+          <div class="color-label"><b id="textColorLabel">Color del borde y la letra</b><span id="textColorName">Negro</span></div>
+          <div class="swatches" id="textSwatches" role="group" aria-label="Color del borde y la letra"><button type="button" class="swatch" style="background:#f2762e" title="Naranja" aria-label="Naranja" aria-pressed="false"></button><button type="button" class="swatch" style="background:#e63946" title="Rojo" aria-label="Rojo" aria-pressed="false"></button><button type="button" class="swatch" style="background:#ef6aa5" title="Rosa" aria-label="Rosa" aria-pressed="false"></button><button type="button" class="swatch" style="background:#2b50c8" title="Azul" aria-label="Azul" aria-pressed="false"></button><button type="button" class="swatch" style="background:#2e9e4f" title="Verde" aria-label="Verde" aria-pressed="false"></button><button type="button" class="swatch" style="background:#f2c230" title="Amarillo" aria-label="Amarillo" aria-pressed="false"></button><button type="button" class="swatch" style="background:#ffffff" title="Blanco" aria-label="Blanco" aria-pressed="false"></button><button type="button" class="swatch" style="background:#b8b8b8" title="Gris" aria-label="Gris" aria-pressed="false"></button><button type="button" class="swatch" style="background:#2b2b2b" title="Negro" aria-label="Negro" aria-pressed="true"></button><button type="button" class="swatch" style="background:#8a5a33" title="Marrón" aria-label="Marrón" aria-pressed="false"></button></div>
           <p class="hint" style="color:var(--muted);font-size:13px;margin:9px 0 0">Si algún color no estuviera disponible te lo digo al confirmar y elegimos otro.</p>
         </div>
 
@@ -397,8 +404,9 @@
     ["#2b2b2b","Negro"],["#8a5a33","Marrón"]
   ];
   var PRODUCTS = {
-    hueso:{name:"Placa hueso", dim:"77 × 41 mm", example:"ROCKY"},
-    gato:{name:"Placa gatito", dim:"32 × 32 mm", example:"GATITO"}
+    hueso:{name:"Placa hueso", dim:"77 × 41 mm", example:"ROCKY", detail:"con huellita"},
+    huella:{name:"Placa huella", dim:"50 × 50 mm", example:"ROCKY", detail:"en forma de huella"},
+    pez:{name:"Placa pez", dim:"63 × 33 mm", example:"GATITO", detail:"en forma de pescadito"}
   };
 
   var state = {
@@ -485,36 +493,62 @@
           + 'font-size="'+fitSize(phone,52,9)+'" letter-spacing="0.2" fill="'+ink+'">'+esc(phone)+'</text>'
         : '<text x="0" y="3.4" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" '
           + 'font-size="6.4" letter-spacing="0.6" fill="'+ink+'">TU TELÉFONO</text>');
-    } else {
-      /* Gatito: cabecita de 32 × 32 mm con orejas, borde en relieve de
-         1,8 mm (trazo de 3,6 recortado por la silueta) y anilla arriba.
-         Delante, huellita sobre el nombre; detrás, el teléfono. */
-      var CAT = "M-12.8-14 L-6.5-9.8 Q0-11.5 6.5-9.8 L12.8-14 L14.2-6 Q16.5 0 15 7 Q12.5 15.5 0 16 Q-12.5 15.5 -15 7 Q-16.5 0 -14.2-6 Z";
-      function catFace(clip, inner){
-        return '<circle cx="0" cy="-45.5" r="11" fill="none" stroke="#9aa0a8" stroke-width="5"/>'
-          + '<g transform="translate(0,8) scale(2.7)">'
-          + '<defs><clipPath id="'+clip+'"><path d="'+CAT+'"/></clipPath></defs>'
-          + '<circle cx="0" cy="-15" r="4.5" fill="'+base+'"'+outline+'/>'
-          + '<path d="'+CAT+'" fill="'+base+'"'+outline+'/>'
-          + '<path d="'+CAT+'" fill="none" stroke="'+ink+'" stroke-width="3.6" stroke-linejoin="round" clip-path="url(#'+clip+')"/>'
-          + '<circle cx="0" cy="-15" r="2.2" style="fill:var(--stage)"/>'
-          + '<path d="M-10.6-10.8 L-8.4-8.2 L-11.4-6.6 Z" fill="'+ink+'"/>'
-          + '<path d="M10.6-10.8 L8.4-8.2 L11.4-6.6 Z" fill="'+ink+'"/>'
+    } else if(state.product === "huella"){
+      /* Huella para perro: almohadilla grande con los cuatro dedos encima,
+         borde en relieve siguiendo la silueta (la misma huella un poco más
+         grande en el color del borde, debajo de la de la placa) y anilla
+         en el centro, entre los dedos. Nombre en la almohadilla. */
+      function pawShapes(d){
+        return '<ellipse cx="0" cy="11" rx="'+(18+d)+'" ry="'+(15+d)+'"/>'
+          + '<ellipse cx="-20" cy="-6" rx="'+(6+d)+'" ry="'+(8+d)+'" transform="rotate(-20 -20 -6)"/>'
+          + '<ellipse cx="-7.5" cy="-14" rx="'+(6.5+d)+'" ry="'+(8.5+d)+'" transform="rotate(-6 -7.5 -14)"/>'
+          + '<ellipse cx="7.5" cy="-14" rx="'+(6.5+d)+'" ry="'+(8.5+d)+'" transform="rotate(6 7.5 -14)"/>'
+          + '<ellipse cx="20" cy="-6" rx="'+(6+d)+'" ry="'+(8+d)+'" transform="rotate(20 20 -6)"/>'
+          + '<circle cx="0" cy="-20" r="'+(4.2+d)+'"/>';
+      }
+      function pawFace(inner){
+        return '<circle cx="0" cy="-50" r="12" fill="none" stroke="#9aa0a8" stroke-width="5"/>'
+          + '<g transform="translate(0,7) scale(2)">'
+          + '<g fill="'+ink+'">' + pawShapes(1.8) + '</g>'
+          + '<g fill="'+base+'">' + pawShapes(0) + '</g>'
+          + '<circle cx="0" cy="-20" r="2.2" style="fill:var(--stage)"/>'
           + inner + "</g>";
       }
-      front = catFace("tagClipFront",
-        paw(0, -3.4, 0.95, ink, base)
-        + '<text x="0" y="7.6" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="900" '
-        + 'font-size="'+fitSize(name,23.5,7.6)+'" letter-spacing="0.2" fill="'+ink+'">'+esc(name)+'</text>');
-      back = catFace("tagClipBack", phone
-        ? paw(0, -4.6, 0.8, ink, base)
-          + '<text x="0" y="6.4" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" '
-          + 'font-size="'+fitSize(phone,23.5,5.4)+'" letter-spacing="0.1" fill="'+ink+'">'+esc(phone)+'</text>'
-        : paw(0, -4.6, 0.8, ink, base)
-          + '<text x="0" y="6.2" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" '
-          + 'font-size="3.7" letter-spacing="0.3" fill="'+ink+'">TU TELÉFONO</text>');
+      var heart = '<path d="M0 2.6 C-4.6-0.8 -2.4-4.4 0-2.2 C2.4-4.4 4.6-0.8 0 2.6 Z" fill="'+ink+'"/>';
+      front = pawFace(heart
+        + '<text x="0" y="18" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="900" '
+        + 'font-size="'+fitSize(name,30,9)+'" letter-spacing="0.2" fill="'+ink+'">'+esc(name)+'</text>');
+      back = pawFace(heart + (phone
+        ? '<text x="0" y="17.5" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" '
+          + 'font-size="'+fitSize(phone,30,7)+'" letter-spacing="0.1" fill="'+ink+'">'+esc(phone)+'</text>'
+        : '<text x="0" y="17" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" '
+          + 'font-size="5" letter-spacing="0.4" fill="'+ink+'">TU TELÉFONO</text>'));
+    } else {
+      /* Pescadito para gato: el de siempre, 63 × 33 mm, con ojito, borde
+         en relieve de 1,8 mm (trazo de 3,6 recortado por la silueta) y
+         anilla arriba. Delante el nombre; detrás, el teléfono. */
+      var FISH = "M-31 0 Q-20-14 2-14 Q16-14 20-6 L31-15 L28 0 L31 15 L20 6 Q16 14 2 14 Q-20 14-31 0 Z";
+      function fishFace(clip, inner){
+        return '<circle cx="-29" cy="-45" r="11" fill="none" stroke="#9aa0a8" stroke-width="5"/>'
+          + '<g transform="translate(0,3) scale(2.4)">'
+          + '<defs><clipPath id="'+clip+'"><path d="'+FISH+'"/></clipPath></defs>'
+          + '<circle cx="-12" cy="-14" r="4.5" fill="'+base+'"'+outline+'/>'
+          + '<path d="'+FISH+'" fill="'+base+'"'+outline+'/>'
+          + '<path d="'+FISH+'" fill="none" stroke="'+ink+'" stroke-width="3.6" stroke-linejoin="round" clip-path="url(#'+clip+')"/>'
+          + '<circle cx="-12" cy="-14" r="2.1" style="fill:var(--stage)"/>'
+          + inner + "</g>";
+      }
+      front = fishFace("tagClipFront",
+        '<circle cx="-21" cy="-4" r="2.2" fill="'+ink+'"/>'
+        + '<text x="3" y="4.4" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="900" '
+        + 'font-size="'+fitSize(name,34,10.5)+'" letter-spacing="0.2" fill="'+ink+'">'+esc(name)+'</text>');
+      back = fishFace("tagClipBack", phone
+        ? '<text x="0" y="3.8" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" '
+          + 'font-size="'+fitSize(phone,42,8.5)+'" letter-spacing="0.2" fill="'+ink+'">'+esc(phone)+'</text>'
+        : '<text x="0" y="3.4" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="800" '
+          + 'font-size="6" letter-spacing="0.6" fill="'+ink+'">TU TELÉFONO</text>');
     }
-    var vb = state.product === "hueso" ? "-92 -56 184 112" : "-50 -62 100 118";
+    var vb = state.product === "huella" ? "-64 -66 128 132" : "-92 -56 184 112";
     $("previewFront").setAttribute("viewBox", vb);
     $("previewBack").setAttribute("viewBox", vb);
     $("previewFront").innerHTML = front;
@@ -567,11 +601,13 @@
   function setProduct(id){
     state.product = id;
     $("btnHueso").setAttribute("aria-pressed", id==="hueso" ? "true" : "false");
-    $("btnGato").setAttribute("aria-pressed", id==="gato" ? "true" : "false");
+    $("btnHuella").setAttribute("aria-pressed", id==="huella" ? "true" : "false");
+    $("btnPez").setAttribute("aria-pressed", id==="pez" ? "true" : "false");
     renderPreview(); renderSummary(); refreshMessage();
   }
   $("btnHueso").addEventListener("click", function(){ setProduct("hueso"); });
-  $("btnGato").addEventListener("click", function(){ setProduct("gato"); });
+  $("btnHuella").addEventListener("click", function(){ setProduct("huella"); });
+  $("btnPez").addEventListener("click", function(){ setProduct("pez"); });
 
   function setZone(z){
     state.zone = z;
@@ -609,11 +645,11 @@
     lines.push("Pedido: " + state.code);
     lines.push("");
     lines.push(p.name + " (" + p.dim + ") × " + state.qty + " — " + euros(total));
-    lines.push("Delante: nombre \u00ab" + clean(petName.value).toUpperCase() + "\u00bb con huellita");
+    lines.push("Delante: nombre \u00ab" + clean(petName.value).toUpperCase() + "\u00bb " + p.detail);
     lines.push(clean(petPhone.value)
       ? "Detrás: teléfono " + clean(petPhone.value)
       : "Detrás: sin teléfono");
-    lines.push("Colores: placa " + state.base.name.toLowerCase() + ", borde, letra y huellita " + state.text.name.toLowerCase());
+    lines.push("Colores: placa " + state.base.name.toLowerCase() + ", borde y letra " + state.text.name.toLowerCase());
     lines.push("");
     lines.push("Soy " + clean(yourName.value) + " (@" + igClean() + ")");
     lines.push("Correo electrónico: " + clean(contactEmail.value));
