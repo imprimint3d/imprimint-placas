@@ -63,8 +63,7 @@
   .stage{background:var(--stage);border-radius:16px;padding:20px 14px 14px;position:relative;overflow:hidden;margin-top:16px}
   .stage::before{content:"";position:absolute;inset:0;opacity:.5;
     background-image:radial-gradient(var(--line) 1.6px,transparent 1.7px);background-size:22px 22px}
-  .stage svg.tag{position:relative;display:block;width:100%;max-width:380px;margin:0 auto;height:auto;
-    filter:drop-shadow(0 14px 16px rgba(34,26,46,.28))}
+  .stage svg.tag{position:relative;z-index:1;display:block;width:100%;max-width:380px;margin:0 auto;height:auto}
   .stage-caption{position:relative;text-align:center;margin:14px 0 0;color:var(--muted);
     font-family:"Archivo Narrow",Archivo,sans-serif;font-weight:700;letter-spacing:.06em;font-size:14px;text-transform:uppercase}
   .summary{margin:0 0 4px;border-bottom:1.5px dashed var(--line);padding-bottom:12px}
@@ -204,7 +203,10 @@
         </div>
 
         <div class="stage">
-          <svg class="tag" id="previewSvg" viewBox="-92 -56 184 112" role="img" aria-label="Vista previa de la placa"></svg>
+          <!-- Diseño inicial ya dibujado en la página: se ve desde el primer
+               momento, sin esperar al JavaScript (que luego lo actualiza
+               al cambiar forma, colores o texto). -->
+          <svg class="tag" id="previewSvg" viewBox="-92 -56 184 112" role="img" aria-label="Vista previa de la placa"><circle cx="0" cy="-33" r="13" fill="none" stroke="#9aa0a8" stroke-width="5"/><g transform="translate(0,3) scale(2.2)"><defs><clipPath id="tagClip"><path d="M-16.36-9.62 H16.36 A11.1 11.1 0 1 1 33.36 0 A11.1 11.1 0 1 1 16.36 9.62 H-16.36 A11.1 11.1 0 1 1-33.36 0 A11.1 11.1 0 1 1-16.36-9.62 Z"/></clipPath></defs><circle cx="0" cy="-10" r="5.5" fill="#f2762e" stroke="rgba(0,0,0,.35)" stroke-width="0.4"/><path d="M-16.36-9.62 H16.36 A11.1 11.1 0 1 1 33.36 0 A11.1 11.1 0 1 1 16.36 9.62 H-16.36 A11.1 11.1 0 1 1-33.36 0 A11.1 11.1 0 1 1-16.36-9.62 Z" fill="#f2762e" stroke="rgba(0,0,0,.35)" stroke-width="0.4"/><path d="M-16.36-9.62 H16.36 A11.1 11.1 0 1 1 33.36 0 A11.1 11.1 0 1 1 16.36 9.62 H-16.36 A11.1 11.1 0 1 1-33.36 0 A11.1 11.1 0 1 1-16.36-9.62 Z" fill="none" stroke="#2b2b2b" stroke-width="4.4" stroke-linejoin="round" clip-path="url(#tagClip)"/><circle cx="0" cy="-10" r="2.6" style="fill:var(--stage)"/><text x="0" y="4.2" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="900" font-size="11.8" letter-spacing="0.2" fill="#2b2b2b">ROCKY</text></g></svg>
           <p class="stage-caption" id="stageCaption">Placa hueso · 77 × 41 mm</p>
         </div>
 
@@ -224,11 +226,11 @@
 
         <div class="color-row">
           <div class="color-label"><b>Color de la placa</b><span id="baseColorName">Naranja</span></div>
-          <div class="swatches" id="baseSwatches" role="group" aria-label="Color de la placa"></div>
+          <div class="swatches" id="baseSwatches" role="group" aria-label="Color de la placa"><button type="button" class="swatch" style="background:#f2762e" title="Naranja" aria-label="Naranja" aria-pressed="true"></button><button type="button" class="swatch" style="background:#e63946" title="Rojo" aria-label="Rojo" aria-pressed="false"></button><button type="button" class="swatch" style="background:#ef6aa5" title="Rosa" aria-label="Rosa" aria-pressed="false"></button><button type="button" class="swatch" style="background:#2b50c8" title="Azul" aria-label="Azul" aria-pressed="false"></button><button type="button" class="swatch" style="background:#2e9e4f" title="Verde" aria-label="Verde" aria-pressed="false"></button><button type="button" class="swatch" style="background:#f2c230" title="Amarillo" aria-label="Amarillo" aria-pressed="false"></button><button type="button" class="swatch" style="background:#ffffff" title="Blanco" aria-label="Blanco" aria-pressed="false"></button><button type="button" class="swatch" style="background:#b8b8b8" title="Gris" aria-label="Gris" aria-pressed="false"></button><button type="button" class="swatch" style="background:#2b2b2b" title="Negro" aria-label="Negro" aria-pressed="false"></button><button type="button" class="swatch" style="background:#8a5a33" title="Marrón" aria-label="Marrón" aria-pressed="false"></button></div>
         </div>
         <div class="color-row">
           <div class="color-label"><b id="textColorLabel">Color del borde y la letra</b><span id="textColorName">Negro</span></div>
-          <div class="swatches" id="textSwatches" role="group" aria-label="Color del borde y la letra"></div>
+          <div class="swatches" id="textSwatches" role="group" aria-label="Color del borde y la letra"><button type="button" class="swatch" style="background:#f2762e" title="Naranja" aria-label="Naranja" aria-pressed="false"></button><button type="button" class="swatch" style="background:#e63946" title="Rojo" aria-label="Rojo" aria-pressed="false"></button><button type="button" class="swatch" style="background:#ef6aa5" title="Rosa" aria-label="Rosa" aria-pressed="false"></button><button type="button" class="swatch" style="background:#2b50c8" title="Azul" aria-label="Azul" aria-pressed="false"></button><button type="button" class="swatch" style="background:#2e9e4f" title="Verde" aria-label="Verde" aria-pressed="false"></button><button type="button" class="swatch" style="background:#f2c230" title="Amarillo" aria-label="Amarillo" aria-pressed="false"></button><button type="button" class="swatch" style="background:#ffffff" title="Blanco" aria-label="Blanco" aria-pressed="false"></button><button type="button" class="swatch" style="background:#b8b8b8" title="Gris" aria-label="Gris" aria-pressed="false"></button><button type="button" class="swatch" style="background:#2b2b2b" title="Negro" aria-label="Negro" aria-pressed="true"></button><button type="button" class="swatch" style="background:#8a5a33" title="Marrón" aria-label="Marrón" aria-pressed="false"></button></div>
           <p class="hint" style="color:var(--muted);font-size:13px;margin:9px 0 0">Si algún color no estuviera disponible te lo digo al confirmar y elegimos otro.</p>
         </div>
 
@@ -508,6 +510,9 @@
   /* ---------- Colores ---------- */
   function buildSwatches(containerId, key, labelId){
     var box = $(containerId);
+    /* La paleta ya viene dibujada en el HTML para que se vea al instante;
+       aquí se sustituye por los botones con su acción, sin duplicar. */
+    box.innerHTML = "";
     PALETTE.forEach(function(c){
       var b = document.createElement("button");
       b.type = "button";
