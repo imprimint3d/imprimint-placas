@@ -1,0 +1,673 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Pedidos placas Imprimint</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Archivo+Narrow:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#faf8fc; --card:#ffffff; --ink:#221a2e; --muted:#6f6579;
+    --line:#e6dff0; --soft:#f3eef9; --accent:#f2762e; --accent-ink:#b34a0d;
+    --purple:#4b2a6b; --ok:#177245; --err:#c22e2e; --stage:#efe7f7;
+    --shadow:0 10px 30px rgba(75,42,107,.10);
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#17121f; --card:#221a30; --ink:#f3eef8; --muted:#b3a6c2;
+      --line:#3a2f4d; --soft:#2a2139; --accent:#f2762e; --accent-ink:#ffb27a;
+      --purple:#c9a6ef; --ok:#5fd598; --err:#ff8f8f; --stage:#241a36;
+      --shadow:0 10px 30px rgba(0,0,0,.35);
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *{transition:none!important} }
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:Archivo,system-ui,-apple-system,"Segoe UI",sans-serif;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  button,input,textarea{font:inherit}
+  button,[role="button"]{min-height:44px}
+  .wrap{max-width:1080px;margin:0 auto;padding:20px 16px 48px}
+
+  /* ---------- Cabecera ---------- */
+  header{padding:6px 2px 14px;max-width:760px;margin:0 auto}
+  .brand{display:flex;align-items:center;gap:9px;font-weight:900;letter-spacing:.14em;font-size:13px;color:var(--purple)}
+  .brand svg{width:22px;height:22px;color:var(--accent)}
+  h1{font-size:clamp(25px,5.4vw,36px);line-height:1.08;font-weight:900;margin:10px 0 0;max-width:16em}
+  h1 .hl{color:var(--accent-ink)}
+  .lede{color:var(--muted);font-size:16px;line-height:1.45;margin:0;max-width:34em}
+  .price-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .chip{display:inline-flex;align-items:center;gap:7px;background:var(--card);border:1.5px solid var(--line);
+    border-radius:999px;padding:8px 14px;font-size:14px;font-weight:700}
+  .chip strong{font-size:17px}
+  .chip .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);flex:none}
+
+  /* ---------- Layout ---------- */
+  .layout{display:grid;grid-template-columns:1fr;gap:18px;margin:0 auto;max-width:760px}
+  .card{background:var(--card);border:1.5px solid var(--line);border-radius:20px;padding:20px;box-shadow:var(--shadow)}
+    .step{display:flex;align-items:center;gap:10px;margin:0 0 16px}
+  .step .num{width:28px;height:28px;flex:none;border-radius:50%;background:var(--purple);color:#fff;
+    display:grid;place-items:center;font-weight:800;font-size:15px}
+  @media (prefers-color-scheme: dark){ .step .num{background:#6d4396} }
+  .step h2{font-size:19px;font-weight:800;margin:0}
+  .step p{margin:2px 0 0;color:var(--muted);font-size:13.5px;line-height:1.4}
+
+  /* ---------- Vista previa ---------- */
+  .stage{background:var(--stage);border-radius:16px;padding:20px 14px 14px;position:relative;overflow:hidden;margin-top:16px}
+  .stage::before{content:"";position:absolute;inset:0;opacity:.5;
+    background-image:radial-gradient(var(--line) 1.6px,transparent 1.7px);background-size:22px 22px}
+  .stage svg.tag{position:relative;display:block;width:100%;max-width:380px;margin:0 auto;height:auto;
+    filter:drop-shadow(0 14px 16px rgba(34,26,46,.28))}
+  .stage-caption{position:relative;text-align:center;margin:14px 0 0;color:var(--muted);
+    font-family:"Archivo Narrow",Archivo,sans-serif;font-weight:700;letter-spacing:.06em;font-size:14px;text-transform:uppercase}
+  .summary{margin:0 0 4px;border-bottom:1.5px dashed var(--line);padding-bottom:12px}
+  .summary .row{display:flex;justify-content:space-between;gap:14px;padding:4px 0;font-size:15px}
+  .summary .row span:first-child{color:var(--muted)}
+  .summary .row b{text-align:right}
+  .summary .total{font-size:19px;font-weight:900;padding-top:10px}
+  .summary .total b{color:var(--accent-ink)}
+  .pay-note{margin:12px 0 0;background:var(--soft);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.5}
+  .pay-note b{color:var(--purple)}
+
+  /* ---------- Formulario ---------- */
+  .products{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .product-btn{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;
+    padding:14px 10px 12px;cursor:pointer;text-align:center;transition:border-color .15s,background .15s}
+  .product-btn svg{width:100%;max-width:130px;height:52px;display:block;margin:0 auto 8px}
+  .product-btn .pname{display:block;font-weight:800;font-size:16px}
+  .product-btn .pdim{display:block;color:var(--muted);font-size:13px;margin-top:2px}
+  .product-btn .pprice{display:block;font-weight:900;color:var(--accent-ink);margin-top:6px}
+  .product-btn[aria-pressed="true"]{border-color:var(--accent);background:var(--soft)}
+  .product-btn:focus-visible,.swatch:focus-visible,button:focus-visible,a:focus-visible,
+  input:focus-visible,textarea:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+
+  .field{margin-top:18px}
+  .field label{display:block;font-weight:700;font-size:15px;margin-bottom:7px}
+  .field label .opt{color:var(--muted);font-weight:600;font-size:13px}
+  .field input[type="text"],.field input[type="tel"],.field textarea{
+    width:100%;border:1.5px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);
+    padding:12px 14px;font-size:16px;min-height:48px}
+  .field textarea{min-height:74px;resize:vertical;line-height:1.45}
+  .field .hint{color:var(--muted);font-size:13px;margin:6px 0 0;line-height:1.4}
+  .field .error{color:var(--err);font-size:13.5px;font-weight:700;margin:6px 0 0;display:none}
+  .field.invalid input{border-color:var(--err)}
+  .field.invalid .error{display:block}
+  .ig-wrap{position:relative}
+  .ig-wrap .at{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted);font-weight:800;pointer-events:none}
+  .ig-wrap input{padding-left:34px!important}
+  .grid2{display:grid;grid-template-columns:1fr;gap:0 14px}
+  @media (min-width:560px){ .grid2{grid-template-columns:1fr 1fr} }
+
+  .color-row{margin-top:16px}
+  .color-label{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:9px}
+  .color-label b{font-size:15px}
+  .color-label span{color:var(--muted);font-weight:700;font-size:14px}
+  .swatches{display:flex;flex-wrap:wrap;gap:9px}
+  .swatch{width:42px;height:42px;min-height:42px;border-radius:50%;border:2px solid var(--line);
+    cursor:pointer;padding:0;position:relative;flex:none}
+  .swatch[aria-pressed="true"]{border-color:var(--ink);box-shadow:0 0 0 2px var(--card),0 0 0 4.5px var(--ink)}
+
+  .qty-row{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-top:20px;
+    border-top:1.5px dashed var(--line);padding-top:16px}
+  .qty-row b{font-size:15px}
+  .qty-row p{margin:2px 0 0;color:var(--muted);font-size:13px}
+  .stepper{display:flex;align-items:center;gap:6px}
+  .stepper button{width:46px;height:46px;border-radius:50%;border:2px solid var(--line);background:var(--card);
+    color:var(--ink);font-size:22px;font-weight:800;cursor:pointer;line-height:1}
+  .stepper button:disabled{opacity:.35;cursor:default}
+  .stepper output{min-width:36px;text-align:center;font-size:19px;font-weight:900}
+
+  .zones{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .zone-btn{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;
+    padding:13px 12px;cursor:pointer;text-align:left;transition:border-color .15s,background .15s}
+  .zone-btn b{display:block;font-size:15.5px}
+  .zone-btn span{display:block;color:var(--muted);font-size:13px;line-height:1.4;margin-top:3px}
+  .zone-btn[aria-pressed="true"]{border-color:var(--accent);background:var(--soft)}
+
+  /* ---------- Envío ---------- */
+  .cta{width:100%;border:0;border-radius:16px;background:var(--accent);color:#fff;cursor:pointer;
+    font-size:18px;font-weight:900;padding:16px 18px;min-height:58px;
+    box-shadow:0 10px 22px rgba(242,118,46,.35)}
+  .cta:active{transform:translateY(1px)}
+  .cta-sub{text-align:center;color:var(--muted);font-size:13.5px;margin:10px 0 0;line-height:1.45}
+
+  .result{display:none}
+  .result.show{display:block}
+  .code-line{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-bottom:14px}
+  .code-line .code{font-family:"Archivo Narrow",Archivo,sans-serif;font-weight:700;font-size:24px;letter-spacing:.08em;
+    background:var(--soft);border:1.5px dashed var(--purple);color:var(--purple);border-radius:12px;padding:6px 16px}
+  .code-line p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.4;flex:1;min-width:180px}
+  .howto{margin:0 0 14px;padding:0;list-style:none;counter-reset:paso}
+  .howto li{counter-increment:paso;position:relative;padding:5px 0 5px 38px;font-size:15px;line-height:1.45}
+  .howto li::before{content:counter(paso);position:absolute;left:0;top:4px;width:26px;height:26px;border-radius:50%;
+    background:var(--accent);color:#fff;font-weight:800;font-size:14px;display:grid;place-items:center}
+  .msg{width:100%;border:1.5px solid var(--line);border-radius:14px;background:var(--soft);color:var(--ink);
+    padding:14px;font-size:14.5px;line-height:1.55;min-height:210px;resize:vertical}
+  .actions{display:grid;grid-template-columns:1fr;gap:10px;margin-top:14px}
+  @media (min-width:560px){ .actions{grid-template-columns:1fr 1fr} .actions .wide{grid-column:1/-1} }
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:14px;cursor:pointer;
+    font-size:16px;font-weight:800;padding:14px 16px;min-height:54px;text-decoration:none;text-align:center}
+  .btn svg{width:20px;height:20px;flex:none}
+  .btn-ig{background:linear-gradient(45deg,#f09433,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888);color:#fff;border:0}
+  .btn-copy{background:var(--purple);color:#fff;border:0}
+  @media (prefers-color-scheme: dark){ .btn-copy{background:#6d4396} }
+  .btn-mail{background:var(--card);color:var(--ink);border:2px solid var(--line)}
+  .btn-mail[aria-disabled="true"]{opacity:.5;cursor:not-allowed}
+  .feedback{min-height:22px;text-align:center;font-weight:800;color:var(--ok);font-size:14.5px;margin:12px 0 0}
+  .mail-note{color:var(--muted);font-size:13.5px;line-height:1.5;margin:10px 0 0;text-align:center}
+  .again{display:block;margin:6px auto 0;background:none;border:0;color:var(--muted);font-weight:700;
+    font-size:14px;cursor:pointer;text-decoration:underline;padding:10px 16px}
+
+  footer{max-width:760px;margin:26px auto 0;text-align:center;color:var(--muted);font-size:14px;line-height:1.6}
+  footer a{color:var(--purple);font-weight:800;text-decoration:none;padding:6px 2px}
+  .slogan{font-weight:800;color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><ellipse cx="12" cy="15.5" rx="5.2" ry="4.2"/><ellipse cx="4.6" cy="10.5" rx="2.1" ry="2.8" transform="rotate(-18 4.6 10.5)"/><ellipse cx="8.6" cy="6.4" rx="2.2" ry="3" transform="rotate(-6 8.6 6.4)"/><ellipse cx="15.4" cy="6.4" rx="2.2" ry="3" transform="rotate(6 15.4 6.4)"/><ellipse cx="19.4" cy="10.5" rx="2.1" ry="2.8" transform="rotate(18 19.4 10.5)"/></svg>
+      IMPRIMINT3D
+    </div>
+    <h1>La placa de tu mascota, con su nombre y tu teléfono. <span class="hl">5&nbsp;€.</span></h1>
+  </header>
+
+  <div class="layout">
+      <section class="card">
+        <div class="step"><span class="num">1</span><div>
+          <h2>Diseña tu placa</h2>
+          <p>Elige forma, colores y lo que quieres grabado.</p>
+        </div></div>
+
+        <div class="products" role="group" aria-label="Forma de la placa">
+          <button type="button" class="product-btn" id="btnHueso" aria-pressed="true">
+            <svg viewBox="-40 -22 80 44" aria-hidden="true"><defs><clipPath id="boneIconClip"><path d="M-16.36-9.62 H16.36 A11.1 11.1 0 1 1 33.36 0 A11.1 11.1 0 1 1 16.36 9.62 H-16.36 A11.1 11.1 0 1 1-33.36 0 A11.1 11.1 0 1 1-16.36-9.62 Z"/></clipPath></defs><circle cx="0" cy="-10" r="5.5" fill="#f2762e" stroke="rgba(0,0,0,.3)" stroke-width=".7"/><path d="M-16.36-9.62 H16.36 A11.1 11.1 0 1 1 33.36 0 A11.1 11.1 0 1 1 16.36 9.62 H-16.36 A11.1 11.1 0 1 1-33.36 0 A11.1 11.1 0 1 1-16.36-9.62 Z" fill="#f2762e" stroke="rgba(0,0,0,.3)" stroke-width=".7"/><path d="M-16.36-9.62 H16.36 A11.1 11.1 0 1 1 33.36 0 A11.1 11.1 0 1 1 16.36 9.62 H-16.36 A11.1 11.1 0 1 1-33.36 0 A11.1 11.1 0 1 1-16.36-9.62 Z" fill="none" stroke="#2b2b2b" stroke-width="4.4" stroke-linejoin="round" clip-path="url(#boneIconClip)"/><circle cx="0" cy="-10" r="2.6" style="fill:var(--card)"/></svg>
+            <span class="pname">Placa hueso</span>
+            <span class="pdim">Para perro · 77 × 41 mm</span>
+            <span class="pprice">5 €</span>
+          </button>
+          <button type="button" class="product-btn" id="btnPez" aria-pressed="false">
+            <svg viewBox="-29 -21 67 37" aria-hidden="true"><defs><clipPath id="fishIconClip"><path d="M25.54-4.5 L36-13 L36 13 L25.54 4.5 A27 14 0 1 1 25.54-4.5 Z"/></clipPath></defs><circle cx="-6" cy="-14" r="5" fill="#1f9e97" stroke="rgba(0,0,0,.3)" stroke-width=".7"/><path d="M25.54-4.5 L36-13 L36 13 L25.54 4.5 A27 14 0 1 1 25.54-4.5 Z" fill="#1f9e97" stroke="rgba(0,0,0,.3)" stroke-width=".7"/><path d="M25.54-4.5 L36-13 L36 13 L25.54 4.5 A27 14 0 1 1 25.54-4.5 Z" fill="none" stroke="#ffffff" stroke-width="4.4" stroke-linejoin="round" clip-path="url(#fishIconClip)"/><circle cx="-6" cy="-14" r="3.2" fill="#1f9e97"/><circle cx="-19" cy="-4" r="3.1" fill="#1f9e97"/><circle cx="-19" cy="-4" r="2.2" style="fill:var(--card)"/><circle cx="-6" cy="-14" r="2.4" style="fill:var(--card)"/></svg>
+            <span class="pname">Placa pez</span>
+            <span class="pdim">Para gato · 63 × 33 mm</span>
+            <span class="pprice">5 €</span>
+          </button>
+        </div>
+
+        <div class="stage">
+          <svg class="tag" id="previewSvg" viewBox="-92 -56 184 112" role="img" aria-label="Vista previa de la placa"></svg>
+          <p class="stage-caption" id="stageCaption">Placa hueso · 77 × 41 mm</p>
+        </div>
+
+        <div class="grid2">
+          <div class="field" id="fieldPetName">
+            <label for="petName">Nombre de tu mascota</label>
+            <input type="text" id="petName" maxlength="16" placeholder="ROCKY" autocomplete="off">
+            <p class="error">Escribe el nombre que quieres grabado.</p>
+          </div>
+          <div class="field" id="fieldPetPhone">
+            <label for="petPhone">Teléfono grabado <span class="opt">(recomendado)</span></label>
+            <input type="tel" id="petPhone" maxlength="17" placeholder="600 123 456" autocomplete="off">
+            <p class="hint">Si se pierde, quien lo encuentre te llama al momento.</p>
+            <p class="error">Ese teléfono parece incompleto.</p>
+          </div>
+        </div>
+
+        <div class="color-row">
+          <div class="color-label"><b>Color de la placa</b><span id="baseColorName">Naranja</span></div>
+          <div class="swatches" id="baseSwatches" role="group" aria-label="Color de la placa"></div>
+        </div>
+        <div class="color-row">
+          <div class="color-label"><b id="textColorLabel">Color del borde y la letra</b><span id="textColorName">Negro</span></div>
+          <div class="swatches" id="textSwatches" role="group" aria-label="Color del borde y la letra"></div>
+          <p class="hint" style="color:var(--muted);font-size:13px;margin:9px 0 0">Si algún color no estuviera disponible te lo digo al confirmar y elegimos otro.</p>
+        </div>
+
+        <div class="qty-row">
+          <div><b>¿Cuántas placas?</b><p>Mismo diseño, 5 € cada una.</p></div>
+          <div class="stepper">
+            <button type="button" id="qtyMinus" aria-label="Quitar una placa" disabled>−</button>
+            <output id="qtyOut" aria-live="polite">1</output>
+            <button type="button" id="qtyPlus" aria-label="Añadir una placa">+</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="step"><span class="num">2</span><div>
+          <h2>Tus datos</h2>
+          <p>Para saber quién eres y poder responderte.</p>
+        </div></div>
+
+        <div class="grid2">
+          <div class="field" id="fieldYourName" style="margin-top:0">
+            <label for="yourName">Tu nombre</label>
+            <input type="text" id="yourName" maxlength="40" placeholder="María" autocomplete="name">
+            <p class="error">Dime tu nombre, porfa.</p>
+          </div>
+          <div class="field" id="fieldIg" style="margin-top:0">
+            <label for="igUser">Tu Instagram</label>
+            <div class="ig-wrap"><span class="at">@</span>
+              <input type="text" id="igUser" maxlength="30" placeholder="tu_usuario" autocomplete="off" autocapitalize="none" spellcheck="false">
+            </div>
+            <p class="hint">Así cruzo tu mensaje con tu pedido.</p>
+            <p class="error">Escribe tu usuario de Instagram, sin espacios.</p>
+          </div>
+        </div>
+
+        <div class="field">
+          <label>¿Dónde te la envío?</label>
+          <div class="zones" role="group" aria-label="Zona de envío">
+            <button type="button" class="zone-btn" id="zoneMallorca" aria-pressed="true">
+              <b>Mallorca</b><span>5 € en total, entrega a concretar.</span>
+            </button>
+            <button type="button" class="zone-btn" id="zoneFuera" aria-pressed="false">
+              <b>Fuera de Mallorca</b><span>5 € + envío, te lo confirmo antes.</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="field" id="fieldTown">
+          <label for="town">Localidad</label>
+          <input type="text" id="town" maxlength="50" placeholder="Palma, Binissalem, Valencia…" autocomplete="address-level2">
+          <p class="error">Dime tu localidad para calcular la entrega.</p>
+        </div>
+
+        <div class="field">
+          <label for="notes">Algo más que deba saber <span class="opt">(opcional)</span></label>
+          <textarea id="notes" maxlength="300" placeholder="Es para un cachorro, la quiero para el viernes, otro nombre en la segunda placa…"></textarea>
+        </div>
+      </section>
+
+      <section class="card">
+        <div class="step"><span class="num">3</span><div>
+          <h2>Envíame el pedido</h2>
+          <p>Te preparo el mensaje con tu código de pedido.</p>
+        </div></div>
+        <div class="summary" aria-live="polite">
+          <div class="row"><span id="sumProduct">Placa hueso × 1</span><b id="sumPrice">5 €</b></div>
+          <div class="row"><span>Envío</span><b id="sumShipping">Mallorca · incluido en los 5 €</b></div>
+          <div class="row total"><span>Total placas</span><b id="sumTotal">5 €</b></div>
+        </div>
+        <div class="price-row">
+          <span class="chip"><span class="dot"></span><strong>5&nbsp;€</strong> cada placa</span>
+          <span class="chip">En Mallorca, 5&nbsp;€ y ya</span>
+          <span class="chip">Fuera de Mallorca, + envío</span>
+        </div>
+        <p class="pay-note"><b>Sin pasarela de pago: no pagas nada ahora.</b> Me envías el pedido por Instagram o por correo, te respondo y acordamos el pago y la entrega hablando, como toda la vida. Si es fuera de Mallorca te confirmo el envío antes de imprimir, sin sorpresas.</p>
+        <button type="button" class="cta" id="prepareBtn" style="margin-top:16px">Preparar mi pedido</button>
+
+        <div class="result" id="result" aria-live="polite">
+          <div class="code-line" style="margin-top:22px">
+            <span class="code" id="orderCode">IMP-····</span>
+            <p>Este es tu código de pedido. Va dentro del mensaje: con él sé exactamente qué placa es la tuya.</p>
+          </div>
+          <ol class="howto">
+            <li>Toca <b>Copiar mensaje</b>.</li>
+            <li>Toca <b>Abrir Instagram</b> y entra en mensajes con <b>@imprimint_3d</b>.</li>
+            <li>Pega el mensaje y envíalo <b>desde tu perfil</b>. Así veo quién eres y te respondo ahí mismo.</li>
+          </ol>
+          <label for="orderMsg" style="font-weight:700;font-size:15px;display:block;margin-bottom:7px">Tu mensaje de pedido</label>
+          <textarea class="msg" id="orderMsg" readonly></textarea>
+          <div class="actions">
+            <button type="button" class="btn btn-copy" id="copyBtn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+              Copiar mensaje
+            </button>
+            <a class="btn btn-ig" id="igBtn" href="https://www.instagram.com/imprimint_3d/" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.15" fill="currentColor" stroke="none"/></svg>
+              Abrir Instagram
+            </a>
+            <a class="btn btn-mail wide" id="mailBtn" href="#" aria-disabled="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
+              Enviar también por correo
+            </a>
+          </div>
+          <p class="feedback" id="feedback"></p>
+          <p class="mail-note" id="mailNote"></p>
+          <button type="button" class="again" id="againBtn">Empezar un pedido nuevo</button>
+        </div>
+      </section>
+  </div>
+
+  <footer>
+    <p class="slogan">Su huella no se borra, se imprime.</p>
+    <p>Pedidos por DM en <a href="https://www.instagram.com/imprimint_3d/" target="_blank" rel="noopener">@imprimint_3d</a> · Envíos a toda España</p>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ================================================================
+     CORREO DE PEDIDOS — PENDIENTE DE CONECTAR
+     En cuanto John pase el correo de Imprimint, escribirlo aquí
+     entre las comillas y el botón "Enviar también por correo"
+     queda activo solo. Ejemplo: var ORDER_EMAIL = "pedidos@...";
+     ================================================================ */
+  var ORDER_EMAIL = "";
+  var IG_HANDLE = "imprimint_3d";
+  var PRICE = 5;
+
+  var PALETTE = [
+    ["#f2762e","Naranja"],["#e63946","Rojo"],["#ef6aa5","Rosa"],["#7b4bb7","Morado"],
+    ["#2b50c8","Azul"],["#1f9e97","Turquesa"],["#2e9e4f","Verde"],["#f2c230","Amarillo"],
+    ["#ffffff","Blanco"],["#b8b8b8","Gris"],["#2b2b2b","Negro"],["#8a5a33","Marrón"]
+  ];
+  var PRODUCTS = {
+    hueso:{name:"Placa hueso", dim:"77 × 41 mm"},
+    pez:{name:"Placa pez", dim:"63 × 33 mm"}
+  };
+
+  var state = {
+    product:"hueso",
+    base:{hex:"#f2762e", name:"Naranja"},
+    text:{hex:"#2b2b2b", name:"Negro"},
+    qty:1,
+    zone:"mallorca",
+    code:null
+  };
+
+  function $(id){ return document.getElementById(id); }
+  var petName=$("petName"), petPhone=$("petPhone"), yourName=$("yourName"),
+      igUser=$("igUser"), town=$("town"), notes=$("notes");
+
+  function esc(s){
+    return s.replace(/[&<>"']/g,function(c){
+      return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+    });
+  }
+  function clean(s){ return s.replace(/\s+/g," ").trim(); }
+  function euros(n){ return n + " €"; }
+
+  /* ---------- Vista previa ---------- */
+  /* Medidas en mm, las mismas del generador de productos: la vista previa
+     tiene que ser la placa que se imprime, no una aproximación. */
+  /* Ancho aproximado de cada carácter en Archivo, en em: así el nombre
+     crece hasta llenar el ancho útil de la placa sin tocar el borde ni
+     el ojo, sea un nombre corto o uno con letras anchas (W, M). */
+  var EM = {A:.72,B:.72,C:.74,D:.76,E:.66,F:.62,G:.78,H:.78,I:.30,J:.58,
+            K:.74,L:.62,M:.92,N:.80,O:.80,P:.70,Q:.80,R:.74,S:.70,T:.68,
+            U:.78,V:.72,W:.98,X:.70,Y:.70,Z:.68," " :.30,"-":.40,".":.30};
+  function fitSize(text, maxWidth, base){
+    if(!text) return base;
+    var em = 0;
+    for(var i=0;i<text.length;i++){
+      var c = text.charAt(i);
+      em += (c >= "0" && c <= "9") ? 0.62 : (EM[c] || 0.72);
+    }
+    var size = (maxWidth - 0.2 * text.length) / em;
+    return Math.max(3.5, Math.min(base, size));
+  }
+  function renderPreview(){
+    var name = clean(petName.value).toUpperCase() || "ROCKY";
+    var phone = clean(petPhone.value);
+    var base = state.base.hex, ink = state.text.hex;
+    var outline = ' stroke="rgba(0,0,0,.35)" stroke-width="0.4"';
+    var svg = "";
+    if(state.product === "hueso"){
+      /* Hueso del generador: lóbulos r11,1 en (±27,46, ±9,40), barra de 19,24
+         de alto. Borde en relieve de 2,2 mm siguiendo la silueta (trazo de
+         4,4 recortado por la propia forma). El nombre manda: letras grandes
+         llenando el ancho útil (hasta 10,6 mm de cuerpo) y el teléfono
+         debajo, más pequeño y con aire entre las dos líneas. */
+      var BONE = "M-16.36-9.62 H16.36 A11.1 11.1 0 1 1 33.36 0 A11.1 11.1 0 1 1 16.36 9.62 H-16.36 A11.1 11.1 0 1 1-33.36 0 A11.1 11.1 0 1 1-16.36-9.62 Z";
+      svg += '<circle cx="0" cy="-33" r="13" fill="none" stroke="#9aa0a8" stroke-width="5"/>'
+        + '<g transform="translate(0,3) scale(2.2)">'
+        + '<defs><clipPath id="tagClip"><path d="'+BONE+'"/></clipPath></defs>'
+        + '<circle cx="0" cy="-10" r="5.5" fill="'+base+'"'+outline+'/>'
+        + '<path d="'+BONE+'" fill="'+base+'"'+outline+'/>'
+        + '<path d="'+BONE+'" fill="none" stroke="'+ink+'" stroke-width="4.4" stroke-linejoin="round" clip-path="url(#tagClip)"/>'
+        + '<circle cx="0" cy="-10" r="2.6" style="fill:var(--stage)"/>'
+        + '<text x="0" y="'+(phone?0.9:4.2)+'" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="900" '
+        + 'font-size="'+fitSize(name,50,phone?10.6:11.8)+'" letter-spacing="0.2" fill="'+ink+'">'+esc(name)+'</text>';
+      if(phone){
+        svg += '<text x="0" y="6.7" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="700" '
+          + 'font-size="'+fitSize(phone,44,5.0)+'" letter-spacing="0.2" fill="'+ink+'">'+esc(phone)+'</text>';
+      }
+      svg += "</g>";
+    } else {
+      /* Pez del generador: elipse 27 × 14, cola hasta x36, ojo perforado y
+         la misma franja de borde de 2,2 mm que el hueso (trazo de 4,4
+         recortado por la silueta), interrumpida alrededor del ojo y de la
+         anilla para no taparlos, como en el STL. El nombre va grande,
+         llenando el ancho útil del cuerpo (centrado en x=3,6, hasta
+         10,5 mm de cuerpo), y el teléfono debajo, más pequeño y con aire
+         entre las dos líneas. Queda aire claro entre el ojo (borde
+         derecho en x=-16,8) y la primera letra, y la última no toca ni
+         el borde ni la cola. La
+         placa entera va desplazada a la izquierda y hacia abajo
+         (translate -11, 15,5): la silueta va de x=-27 (cabeza) a x=36
+         (punta de la cola), su centro está en 4,5 y escalado es 9,9, así
+         que con -11 queda centrada por márgenes y un pelín más a la
+         izquierda, que es donde se ve centrada; la anilla tira hacia
+         arriba y por eso el desplazamiento vertical. */
+      var FISH = "M25.54-4.5 L36-13 L36 13 L25.54 4.5 A27 14 0 1 1 25.54-4.5 Z";
+      svg += '<circle cx="-24.2" cy="-29.3" r="13" fill="none" stroke="#9aa0a8" stroke-width="5"/>'
+        + '<g transform="translate(-11,15.5) scale(2.2)">'
+        + '<defs><clipPath id="tagClip"><path d="'+FISH+'"/></clipPath></defs>'
+        + '<circle cx="-6" cy="-14" r="5" fill="'+base+'"'+outline+'/>'
+        + '<path d="'+FISH+'" fill="'+base+'"'+outline+'/>'
+        + '<path d="'+FISH+'" fill="none" stroke="'+ink+'" stroke-width="4.4" stroke-linejoin="round" clip-path="url(#tagClip)"/>'
+        + '<circle cx="-6" cy="-14" r="3.2" fill="'+base+'"/>'
+        + '<circle cx="-19" cy="-4" r="3.1" fill="'+base+'"/>'
+        + '<circle cx="-19" cy="-4" r="2.2" style="fill:var(--stage)"/>'
+        + '<circle cx="-6" cy="-14" r="2.4" style="fill:var(--stage)"/>'
+        + '<text x="3.6" y="'+(phone?0.8:4.2)+'" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="900" '
+        + 'font-size="'+fitSize(name,phone?35.5:36.5,phone?10.5:12)+'" letter-spacing="0.2" fill="'+ink+'">'+esc(name)+'</text>';
+      if(phone){
+        svg += '<text x="3.6" y="8.4" text-anchor="middle" font-family="Archivo,sans-serif" font-weight="700" '
+          + 'font-size="'+fitSize(phone,30,5.1)+'" letter-spacing="0.2" fill="'+ink+'">'+esc(phone)+'</text>';
+      }
+      svg += "</g>";
+    }
+    $("previewSvg").innerHTML = svg;
+    var p = PRODUCTS[state.product];
+    $("stageCaption").textContent = p.name + " · " + p.dim;
+  }
+
+  /* ---------- Resumen ---------- */
+  function renderSummary(){
+    var p = PRODUCTS[state.product];
+    var total = PRICE * state.qty;
+    $("sumProduct").textContent = p.name + " × " + state.qty;
+    $("sumPrice").textContent = euros(total);
+    $("sumShipping").textContent = state.zone === "mallorca"
+      ? "Mallorca · incluido en los 5 €"
+      : "Fuera de Mallorca · a confirmar";
+    $("sumTotal").textContent = euros(total) + (state.zone === "fuera" ? " + envío" : "");
+  }
+
+  /* ---------- Colores ---------- */
+  function buildSwatches(containerId, key, labelId){
+    var box = $(containerId);
+    PALETTE.forEach(function(c){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "swatch";
+      b.style.background = c[0];
+      b.title = c[1];
+      b.setAttribute("aria-label", c[1]);
+      b.setAttribute("aria-pressed", state[key].hex === c[0] ? "true" : "false");
+      b.addEventListener("click", function(){
+        state[key] = {hex:c[0], name:c[1]};
+        $(labelId).textContent = c[1];
+        box.querySelectorAll(".swatch").forEach(function(x){
+          x.setAttribute("aria-pressed", x === b ? "true" : "false");
+        });
+        renderPreview(); refreshMessage();
+      });
+      box.appendChild(b);
+    });
+  }
+  buildSwatches("baseSwatches","base","baseColorName");
+  buildSwatches("textSwatches","text","textColorName");
+
+  /* ---------- Producto / zona / cantidad ---------- */
+  function setProduct(id){
+    state.product = id;
+    $("btnHueso").setAttribute("aria-pressed", id==="hueso" ? "true" : "false");
+    $("btnPez").setAttribute("aria-pressed", id==="pez" ? "true" : "false");
+    renderPreview(); renderSummary(); refreshMessage();
+  }
+  $("btnHueso").addEventListener("click", function(){ setProduct("hueso"); });
+  $("btnPez").addEventListener("click", function(){ setProduct("pez"); });
+
+  function setZone(z){
+    state.zone = z;
+    $("zoneMallorca").setAttribute("aria-pressed", z==="mallorca" ? "true" : "false");
+    $("zoneFuera").setAttribute("aria-pressed", z==="fuera" ? "true" : "false");
+    renderSummary(); refreshMessage();
+  }
+  $("zoneMallorca").addEventListener("click", function(){ setZone("mallorca"); });
+  $("zoneFuera").addEventListener("click", function(){ setZone("fuera"); });
+
+  function setQty(q){
+    state.qty = Math.max(1, Math.min(10, q));
+    $("qtyOut").textContent = state.qty;
+    $("qtyMinus").disabled = state.qty <= 1;
+    $("qtyPlus").disabled = state.qty >= 10;
+    renderSummary(); refreshMessage();
+  }
+  $("qtyMinus").addEventListener("click", function(){ setQty(state.qty - 1); });
+  $("qtyPlus").addEventListener("click", function(){ setQty(state.qty + 1); });
+
+  /* ---------- Mensaje de pedido ---------- */
+  function makeCode(){
+    var chars = "ABCDEFGHJKMNPQRSTUVWXYZ23456789", code = "";
+    for(var i=0;i<5;i++) code += chars.charAt(Math.floor(Math.random()*chars.length));
+    return "IMP-" + code;
+  }
+  function igClean(){
+    return clean(igUser.value).replace(/^@+/,"").replace(/\s+/g,"");
+  }
+  function buildMessage(){
+    var p = PRODUCTS[state.product];
+    var total = PRICE * state.qty;
+    var lines = [];
+    lines.push("Hola @" + IG_HANDLE + ", quiero hacer un pedido 🐾");
+    lines.push("Pedido: " + state.code);
+    lines.push("");
+    lines.push(p.name + " (" + p.dim + ") × " + state.qty + " — " + euros(total));
+    lines.push("Nombre grabado: " + clean(petName.value).toUpperCase());
+    if(clean(petPhone.value)) lines.push("Teléfono grabado: " + clean(petPhone.value));
+    lines.push("Colores: placa " + state.base.name.toLowerCase() + ", borde y letra " + state.text.name.toLowerCase());
+    lines.push("");
+    lines.push("Soy " + clean(yourName.value) + " (@" + igClean() + ")");
+    if(state.zone === "mallorca"){
+      lines.push("Zona: Mallorca (" + clean(town.value) + ") — total " + euros(total));
+    } else {
+      lines.push("Zona: fuera de Mallorca (" + clean(town.value) + ") — " + euros(total) + " + envío a confirmar");
+    }
+    if(clean(notes.value)) lines.push("Notas: " + clean(notes.value));
+    lines.push("");
+    lines.push("Quedo a la espera para acordar el pago y la entrega. ¡Gracias!");
+    return lines.join("\n");
+  }
+  function refreshMessage(){
+    if(!state.code) return;
+    var msg = buildMessage();
+    $("orderMsg").value = msg;
+    var mail = $("mailBtn");
+    if(ORDER_EMAIL){
+      var subject = "Pedido " + state.code + " · " + PRODUCTS[state.product].name + " " + clean(petName.value).toUpperCase();
+      mail.href = "mailto:" + ORDER_EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(msg);
+      mail.removeAttribute("aria-disabled");
+      $("mailNote").textContent = "El correo se abre en tu app de correo con el pedido ya escrito: solo tienes que darle a enviar.";
+    } else {
+      mail.href = "#";
+      mail.setAttribute("aria-disabled","true");
+      $("mailNote").textContent = "El envío por correo se activa en cuanto conectemos el correo de pedidos de Imprimint. De momento, con el mensaje por Instagram tu pedido llega igual de bien.";
+    }
+  }
+
+  /* ---------- Validación ---------- */
+  function mark(fieldId, bad){
+    $(fieldId).classList.toggle("invalid", bad);
+    return !bad;
+  }
+  function validate(){
+    var ok = true, firstBad = null;
+    var checks = [
+      ["fieldPetName", clean(petName.value).length === 0, petName],
+      ["fieldPetPhone", clean(petPhone.value).length > 0 && petPhone.value.replace(/\D/g,"").length < 6, petPhone],
+      ["fieldYourName", clean(yourName.value).length === 0, yourName],
+      ["fieldIg", !/^[A-Za-z0-9._]{2,30}$/.test(igClean()), igUser],
+      ["fieldTown", clean(town.value).length === 0, town]
+    ];
+    checks.forEach(function(c){
+      if(!mark(c[0], c[1])){ ok = false; if(!firstBad) firstBad = c[2]; }
+    });
+    if(firstBad){ firstBad.focus(); firstBad.scrollIntoView({block:"center", behavior:"smooth"}); }
+    return ok;
+  }
+  [petName,petPhone,yourName,igUser,town].forEach(function(input){
+    input.addEventListener("input", function(){
+      var f = input.closest(".field");
+      if(f) f.classList.remove("invalid");
+      renderPreview(); refreshMessage();
+    });
+  });
+  notes.addEventListener("input", refreshMessage);
+
+  /* ---------- Acciones ---------- */
+  $("prepareBtn").addEventListener("click", function(){
+    if(!validate()) return;
+    if(!state.code) state.code = makeCode();
+    $("orderCode").textContent = state.code;
+    refreshMessage();
+    $("feedback").textContent = "";
+    var result = $("result");
+    result.classList.add("show");
+    result.scrollIntoView({block:"start", behavior:"smooth"});
+  });
+
+  $("copyBtn").addEventListener("click", function(){
+    var text = $("orderMsg").value;
+    function done(){ $("feedback").textContent = "✓ Mensaje copiado. Ahora ábrelo en Instagram y pégalo en el DM."; }
+    function fallback(){
+      var ta = $("orderMsg");
+      ta.focus(); ta.select();
+      try{ document.execCommand("copy"); done(); }
+      catch(e){ $("feedback").textContent = "Mantén pulsado el mensaje para copiarlo a mano."; }
+    }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else { fallback(); }
+  });
+
+  $("mailBtn").addEventListener("click", function(ev){
+    if(!ORDER_EMAIL){
+      ev.preventDefault();
+      $("feedback").textContent = "";
+      $("mailNote").scrollIntoView({block:"center", behavior:"smooth"});
+    }
+  });
+
+  $("againBtn").addEventListener("click", function(){
+    state.code = null;
+    petName.value = ""; petPhone.value = ""; notes.value = "";
+    setQty(1);
+    $("result").classList.remove("show");
+    $("feedback").textContent = "";
+    renderPreview();
+    petName.focus();
+    petName.scrollIntoView({block:"center", behavior:"smooth"});
+  });
+
+  renderPreview();
+  renderSummary();
+})();
+</script>
+</body>
+</html>
